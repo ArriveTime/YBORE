@@ -105,17 +105,27 @@ header {
 
 /* Hero Section */ 
 .hero { 
-  background: linear-gradient(180deg, rgba(15,17,23,0.4) 0%, rgba(15,17,23,1) 100%), url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80') center/cover; 
+  background: linear-gradient(180deg, rgba(15,17,23,0.5) 0%, rgba(15,17,23,1) 100%), url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80') center/cover; 
   padding: 80px 20px 60px; 
   text-align: center; 
 }
+.hero-brand {
+  font-size: 3.8rem;
+  font-weight: 900;
+  color: var(--accent-gold);
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  text-shadow: 0px 4px 20px rgba(0,0,0,0.8);
+}
 .hero h1 { 
-  font-size: 2.8rem; 
+  font-size: 2.2rem; 
   font-weight: 800; 
   margin-bottom: 12px; 
+  color: #fff;
 } 
 .hero p { 
-  font-size: 1.2rem; 
+  font-size: 1.1rem; 
   color: var(--text-muted); 
   max-width: 600px; 
   margin: 0 auto 30px; 
@@ -132,13 +142,25 @@ header {
   display: flex; 
   gap: 8px; 
 } 
-.search-box input, .search-box select { 
+.search-box input { 
   background: transparent; 
   border: none; 
   padding: 10px; 
   color: #fff; 
   outline: none; 
+  flex: 2; 
+  font-size: 0.95rem;
+} 
+.search-box select { 
+  background: #232734; 
+  border: 1px solid var(--border); 
+  padding: 10px; 
+  color: #fff; 
+  outline: none; 
   flex: 1; 
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
 } 
 .search-box button { 
   background: var(--accent-gold); 
@@ -147,6 +169,8 @@ header {
   border-radius: 6px; 
   font-weight: bold; 
   cursor: pointer; 
+  color: #000;
+  font-size: 0.95rem;
 } 
 
 /* Main Content Grid */ 
@@ -182,7 +206,12 @@ header {
   overflow: hidden; 
   display: flex;
   flex-direction: column;
+  transition: transform 0.2s, border-color 0.2s;
 } 
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-gold);
+}
 .card img { 
   width: 100%; 
   height: 160px; 
@@ -202,7 +231,7 @@ header {
   margin-bottom: 6px; 
 }
 .card-title { 
-  font-size: 1.1rem; 
+  font-size: 1.19rem; 
   font-weight: 700; 
   margin-bottom: 8px; 
   color: #fff; 
@@ -210,18 +239,37 @@ header {
 .card-meta { 
   font-size: 0.85rem; 
   color: var(--text-muted); 
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 } 
 .card-link {
   margin-top: auto;
+  background: rgba(255, 183, 3, 0.1);
   color: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
+  padding: 8px 12px;
+  border-radius: 4px;
   text-decoration: none;
   font-weight: bold;
   font-size: 0.85rem;
   display: inline-block;
+  text-align: center;
+  transition: background 0.2s, color 0.2s;
 }
 .card-link:hover {
-  text-decoration: underline;
+  background: var(--accent-gold);
+  color: #000;
+}
+
+/* No Search Results Message */
+#no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  display: none;
 }
 
 /* Sidebar Widgets */ 
@@ -288,7 +336,9 @@ footer {
   .container { grid-template-columns: 1fr; } 
   .grid-2 { grid-template-columns: 1fr; } 
   .nav-links { display: none; } 
-  .hero h1 { font-size: 2rem; } 
+  .hero-brand { font-size: 2.8rem; }
+  .hero h1 { font-size: 1.6rem; } 
+  .search-box { flex-direction: column; }
 } 
 </style> 
 </head> 
@@ -303,7 +353,7 @@ footer {
 <!-- Main Navigation --> 
 <header> 
   <div class="nav-container"> 
-    <a href="#" class="logo">Ybor<span>E</span></a> 
+    <a href="#" class="logo">Ybor<span>E</span>.com</a> 
     <ul class="nav-links"> 
       <li><a href="#nightclubs">Nightclubs & VIP</a></li> 
       <li><a href="#dining">Restaurants</a></li> 
@@ -316,18 +366,20 @@ footer {
 
 <!-- Hero Section --> 
 <section class="hero"> 
+  <!-- LARGE BRAND HEADING -->
+  <div class="hero-brand">YborE.com</div>
   <h1>Everything Ybor City. All in One Place.</h1> 
   <p>Your ultimate guide to nightlife, VIP table reservations, authentic Cuban eats, and live events along 7th Avenue.</p> 
   
-  <!-- Functional Search Bar Form --> 
+  <!-- Search Bar Form --> 
   <div class="search-box"> 
-    <input type="text" id="search-input" placeholder="Search bars, Cuban sandwiches, live music..."> 
+    <input type="text" id="search-input" placeholder="Search venue, food (e.g. Columbia, Cuban, EDM, Rooftop)..."> 
     <select id="category-select">
       <option value="all">All Categories</option> 
       <option value="nightclub">Nightclubs & VIP</option> 
       <option value="restaurant">Restaurants & Cafes</option> 
     </select> 
-    <button type="button" onclick="filterVenues()">Explore</button> 
+    <button type="button" onclick="filterVenues()">Search</button> 
   </div> 
 </section> 
 
@@ -336,79 +388,86 @@ footer {
   <!-- Left Column --> 
   <main> 
 
-    <!-- SECTION 1: NIGHTCLUBS & VIP LISTS -->
+    <!-- SECTION TITLE -->
     <div class="section-title" id="nightclubs"> 
-      <span>Featured Nightclubs & VIP Tables</span> 
-      <a href="https://www.google.com/maps/search/nightclubs+ybor+city+tampa" target="_blank" style="color:var(--accent-gold); font-size:0.85rem; text-decoration:none;">View Map &rarr;</a> 
+      <span id="section-heading-text">Featured Venues & Destinations</span> 
+      <a href="https://www.google.com/maps/search/nightclubs+restaurants+ybor+city+tampa" target="_blank" style="color:var(--accent-gold); font-size:0.85rem; text-decoration:none;">View Map &rarr;</a> 
     </div> 
     
+    <!-- VENUES GRID -->
     <div class="grid-2" id="venues-grid"> 
       
       <!-- The Ritz Ybor -->
-      <div class="card" data-category="nightclub"> 
+      <div class="card" data-category="nightclub" data-keywords="ritz ybor edm concerts dance nightclub vip music 7th ave"> 
         <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80" alt="The Ritz Ybor"> 
         <div class="card-body"> 
-          <div class="card-tag">Nightclub / Concert Venue</div> 
+          <div class="card-tag">Nightclub & Concerts</div> 
           <div class="card-title">The Ritz Ybor</div> 
-          <div class="card-meta">1503 E 7th Ave • EDM, Concerts & VIP Tables</div> 
+          <div class="card-meta">1503 E 7th Ave • EDM, Live Concerts & VIP Tables</div> 
           <a href="https://theritzybor.com/" target="_blank" class="card-link">Visit Official Site & VIP Booking &rarr;</a>
         </div> 
       </div> 
 
-      <!-- Prana Nightclub -->
-      <div class="card" data-category="nightclub"> 
+      <!-- Club Prana -->
+      <div class="card" data-category="nightclub" data-keywords="club prana 5 level hip hop latin skybar rooftop dance nightclub vip"> 
         <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=600&q=80" alt="Club Prana"> 
         <div class="card-body"> 
           <div class="card-tag">5-Level Nightclub</div> 
           <div class="card-title">Club Prana</div> 
-          <div class="card-meta">1619 E 7th Ave • Hip-Hop, Latin & Skybar</div> 
+          <div class="card-meta">1619 E 7th Ave • Hip-Hop, Latin & Skybar Rooftop</div> 
           <a href="https://clubprana.com/" target="_blank" class="card-link">Official Site & Guestlist &rarr;</a>
         </div> 
       </div> 
 
       <!-- Tangra Nightclub -->
-      <div class="card" data-category="nightclub"> 
+      <div class="card" data-category="nightclub" data-keywords="tangra nightclub rooftop lounge multi level dance bar vip 7th ave"> 
         <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=600&q=80" alt="Tangra Nightclub"> 
         <div class="card-body"> 
           <div class="card-tag">Rooftop & Lounge</div> 
           <div class="card-title">Tangra Nightclub</div> 
-          <div class="card-meta">1611 E 7th Ave • Multi-Level Dance Floors</div> 
+          <div class="card-meta">1611 E 7th Ave • Multi-Level Dance Floors & Rooftop</div> 
           <a href="https://tangraybor.com/" target="_blank" class="card-link">Official Site & VIP Tables &rarr;</a>
         </div> 
       </div> 
 
       <!-- Showbar Ybor -->
-      <div class="card" data-category="nightclub"> 
+      <div class="card" data-category="nightclub" data-keywords="showbar ybor dueling pianos country live music bar nightlife 7th ave"> 
         <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" alt="Showbar Ybor"> 
         <div class="card-body"> 
           <div class="card-tag">Live Music & Bar</div> 
           <div class="card-title">Showbar Ybor</div> 
-          <div class="card-meta">1613 E 7th Ave • Dueling Pianos & Country</div> 
+          <div class="card-meta">1613 E 7th Ave • Dueling Pianos, Country & Live Sets</div> 
           <a href="https://showbarybor.com/" target="_blank" class="card-link">Visit Official Site &rarr;</a>
         </div> 
       </div> 
 
       <!-- Columbia Restaurant -->
-      <div class="card" data-category="restaurant"> 
+      <div class="card" data-category="restaurant" data-keywords="columbia restaurant spanish cuban food sandwich dining 7th ave oldest restaurant"> 
         <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" alt="Columbia Restaurant"> 
         <div class="card-body"> 
-          <div class="card-tag">Spanish & Cuban</div> 
+          <div class="card-tag">Spanish & Cuban Dining</div> 
           <div class="card-title">Columbia Restaurant</div> 
-          <div class="card-meta">2117 E 7th Ave • Florida's Oldest Restaurant</div> 
+          <div class="card-meta">2117 E 7th Ave • Florida's Oldest Restaurant & 1905 Salad</div> 
           <a href="https://www.columbiarestaurant.com/" target="_blank" class="card-link">View Menu & Reserve Table &rarr;</a>
         </div> 
       </div> 
 
       <!-- Gaspar's Grotto -->
-      <div class="card" data-category="restaurant"> 
+      <div class="card" data-category="restaurant" data-keywords="gaspars grotto pirate bar grill cuban sandwich brunch patio dining drinks"> 
         <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Gaspar's Grotto"> 
         <div class="card-body"> 
           <div class="card-tag">Pirate Bar & Grill</div> 
           <div class="card-title">Gaspar's Grotto</div> 
-          <div class="card-meta">1805 E 7th Ave • Cuban Sandwiches & Booze Brunch</div> 
+          <div class="card-meta">1805 E 7th Ave • Cuban Sandwiches, Drinks & Booze Brunch</div> 
           <a href="https://gasparsgrotto.com/" target="_blank" class="card-link">Visit Official Site &rarr;</a>
         </div> 
       </div> 
+
+      <!-- No Search Results Container -->
+      <div id="no-results">
+        <h3>No matching venues found</h3>
+        <p style="margin-top: 6px; font-size: 0.85rem;">Try clearing your search terms or choosing "All Categories".</p>
+      </div>
 
     </div> 
 
@@ -514,42 +573,56 @@ footer {
     }
   }
 
-  // 2. Real-Time Search & Filter Function
+  // 2. Multi-Filter Search Function (Category + Text Query)
   function filterVenues() {
     const query = document.getElementById('search-input').value.toLowerCase().trim();
     const category = document.getElementById('category-select').value;
     const cards = document.querySelectorAll('#venues-grid .card');
+    const noResultsMsg = document.getElementById('no-results');
+    
+    let visibleCount = 0;
 
     cards.forEach(card => {
       const title = card.querySelector('.card-title').innerText.toLowerCase();
       const meta = card.querySelector('.card-meta').innerText.toLowerCase();
+      const keywords = card.getAttribute('data-keywords') || '';
       const cardCategory = card.getAttribute('data-category');
 
-      // Check text match
-      const matchesSearch = query === '' || title.includes(query) || meta.includes(query);
-      
-      // Check category dropdown match
-      const matchesCategory = category === 'all' || cardCategory === category;
+      // Check Category Match
+      const matchesCategory = (category === 'all') || (cardCategory === category);
 
-      // Show or hide card based on filters
-      if (matchesSearch && matchesCategory) {
+      // Check Text Query Match
+      const matchesText = (query === '') || 
+                          title.includes(query) || 
+                          meta.includes(query) || 
+                          keywords.includes(query);
+
+      // Apply visibility
+      if (matchesCategory && matchesText) {
         card.style.display = 'flex';
+        visibleCount++;
       } else {
         card.style.display = 'none';
       }
     });
+
+    // Display "No Results" message if zero venues match
+    if (visibleCount === 0) {
+      noResultsMsg.style.display = 'block';
+    } else {
+      noResultsMsg.style.display = 'none';
+    }
   }
 
-  // Allow pressing "Enter" inside the search box to trigger search
+  // Event Listeners for real-time search on typing or selecting options
+  document.getElementById('search-input').addEventListener('input', filterVenues);
+  document.getElementById('category-select').addEventListener('change', filterVenues);
+  
   document.getElementById('search-input').addEventListener('keypress', function(e) {
     if (e.key === 'Enter') {
       filterVenues();
     }
   });
-
-  // Also filter instantly as the user types
-  document.getElementById('search-input').addEventListener('input', filterVenues);
-  document.getElementById('category-select').addEventListener('change', filterVenues);
 
   // 3. Subscriber Handler
   function handleSubscribe(event) {
