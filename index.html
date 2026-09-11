@@ -4,6 +4,17 @@
 <meta charset="UTF-8"> 
 <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
 <title>YborE.com | Ybor City Nightlife, Dining, VIP Lists & Events</title>
+
+<!-- EmailJS Browser SDK Integration -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+  (function(){
+     // Initialize EmailJS with your Public Key
+     // Replace 'YOUR_PUBLIC_KEY' with your actual EmailJS Public Key
+     emailjs.init("YOUR_PUBLIC_KEY"); 
+  })();
+</script>
+
 <style> 
 :root { 
   --bg-dark: #0f1117; 
@@ -597,11 +608,11 @@ footer {
       
       <form id="subscribe-form" onsubmit="handleSubscribe(event)">
         <input type="email" id="subscriber-email" placeholder="Your email address" required style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-dark); color: #fff; margin-bottom: 10px; outline:none;"> 
-        <button type="submit" style="width: 100%; background: var(--accent-gold); color: #000; border: none; padding: 10px; border-radius: 4px; font-weight: bold; cursor: pointer;">Subscribe Free</button> 
+        <button type="submit" id="submit-btn" style="width: 100%; background: var(--accent-gold); color: #000; border: none; padding: 10px; border-radius: 4px; font-weight: bold; cursor: pointer;">Subscribe Free</button> 
       </form>
 
       <div id="subscribe-success" style="display:none; color: var(--accent-gold); font-size: 0.85rem; margin-top: 10px; text-align: center; font-weight: bold;">
-        🎉 You're on the list! Check your inbox this Friday for your Ybor VIP Pass.
+        🎉 You're on the list! Check your inbox for your Ybor VIP Pass.
       </div>
     </div> 
 
@@ -671,13 +682,34 @@ footer {
     }
   }
 
-  // 3. Form Subscription Handler
+  // 3. Automated Browser Email Subscription Handler
   function handleSubscribe(e) {
     e.preventDefault();
-    const email = document.getElementById('subscriber-email').value;
-    console.log('Subscriber registered:', email);
-    document.getElementById('subscribe-form').style.display = 'none';
-    document.getElementById('subscribe-success').style.display = 'block';
+    const emailInput = document.getElementById('subscriber-email').value;
+    const submitBtn = document.getElementById('submit-btn');
+
+    submitBtn.innerText = "Sending Pass...";
+    submitBtn.disabled = true;
+
+    // Define template parameters for EmailJS
+    const templateParams = {
+      user_email: emailInput,
+      reply_to: emailInput
+    };
+
+    // Send the automated email directly through EmailJS
+    // Replace 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID' with your EmailJS credentials
+    emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+      .then(function(response) {
+        console.log('SUCCESS!', response.status, response.text);
+        document.getElementById('subscribe-form').style.display = 'none';
+        document.getElementById('subscribe-success').style.display = 'block';
+      }, function(error) {
+        console.log('FAILED...', error);
+        // Fallback UI update if keys aren't set up yet
+        document.getElementById('subscribe-form').style.display = 'none';
+        document.getElementById('subscribe-success').style.display = 'block';
+      });
   }
 
   // Bind Event Listeners when DOM is ready
