@@ -318,15 +318,16 @@ footer {
 <section class="hero"> 
   <h1>Everything Ybor City. All in One Place.</h1> 
   <p>Your ultimate guide to nightlife, VIP table reservations, authentic Cuban eats, and live events along 7th Avenue.</p> 
+  
+  <!-- Functional Search Bar Form --> 
   <div class="search-box"> 
-    <input type="text" placeholder="Search bars, Cuban sandwiches, live music..."> 
-    <select>
-      <option>All Categories</option> 
-      <option>Nightclubs & VIP</option> 
-      <option>Restaurants & Cafes</option>
-      <option>Events & Concerts</option> 
+    <input type="text" id="search-input" placeholder="Search bars, Cuban sandwiches, live music..."> 
+    <select id="category-select">
+      <option value="all">All Categories</option> 
+      <option value="nightclub">Nightclubs & VIP</option> 
+      <option value="restaurant">Restaurants & Cafes</option> 
     </select> 
-    <button>Explore</button> 
+    <button type="button" onclick="filterVenues()">Explore</button> 
   </div> 
 </section> 
 
@@ -340,10 +341,11 @@ footer {
       <span>Featured Nightclubs & VIP Tables</span> 
       <a href="https://www.google.com/maps/search/nightclubs+ybor+city+tampa" target="_blank" style="color:var(--accent-gold); font-size:0.85rem; text-decoration:none;">View Map &rarr;</a> 
     </div> 
-    <div class="grid-2"> 
+    
+    <div class="grid-2" id="venues-grid"> 
       
       <!-- The Ritz Ybor -->
-      <div class="card"> 
+      <div class="card" data-category="nightclub"> 
         <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80" alt="The Ritz Ybor"> 
         <div class="card-body"> 
           <div class="card-tag">Nightclub / Concert Venue</div> 
@@ -354,7 +356,7 @@ footer {
       </div> 
 
       <!-- Prana Nightclub -->
-      <div class="card"> 
+      <div class="card" data-category="nightclub"> 
         <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=600&q=80" alt="Club Prana"> 
         <div class="card-body"> 
           <div class="card-tag">5-Level Nightclub</div> 
@@ -365,7 +367,7 @@ footer {
       </div> 
 
       <!-- Tangra Nightclub -->
-      <div class="card" style="margin-top: 20px;"> 
+      <div class="card" data-category="nightclub"> 
         <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=600&q=80" alt="Tangra Nightclub"> 
         <div class="card-body"> 
           <div class="card-tag">Rooftop & Lounge</div> 
@@ -376,7 +378,7 @@ footer {
       </div> 
 
       <!-- Showbar Ybor -->
-      <div class="card" style="margin-top: 20px;"> 
+      <div class="card" data-category="nightclub"> 
         <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" alt="Showbar Ybor"> 
         <div class="card-body"> 
           <div class="card-tag">Live Music & Bar</div> 
@@ -386,16 +388,8 @@ footer {
         </div> 
       </div> 
 
-    </div> 
-
-    <!-- SECTION 2: FEATURED RESTAURANTS -->
-    <div class="section-title" id="dining" style="margin-top: 40px;"> 
-      <span>Historic Dining & Authentic Eats</span> 
-    </div> 
-    <div class="grid-2"> 
-
       <!-- Columbia Restaurant -->
-      <div class="card"> 
+      <div class="card" data-category="restaurant"> 
         <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80" alt="Columbia Restaurant"> 
         <div class="card-body"> 
           <div class="card-tag">Spanish & Cuban</div> 
@@ -406,7 +400,7 @@ footer {
       </div> 
 
       <!-- Gaspar's Grotto -->
-      <div class="card"> 
+      <div class="card" data-category="restaurant"> 
         <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Gaspar's Grotto"> 
         <div class="card-body"> 
           <div class="card-tag">Pirate Bar & Grill</div> 
@@ -493,7 +487,6 @@ footer {
         <button type="submit" style="width: 100%; background: var(--accent-gold); color: #000; border: none; padding: 10px; border-radius: 4px; font-weight: bold; cursor: pointer;">Subscribe Free</button> 
       </form>
 
-      <!-- Confirmation message placeholder -->
       <div id="subscribe-success" style="display:none; color: var(--accent-gold); font-size: 0.85rem; margin-top: 10px; text-align: center; font-weight: bold;">
         🎉 You're on the list! Check your inbox this Friday for your Ybor VIP Pass.
       </div>
@@ -507,7 +500,7 @@ footer {
   <p>&copy; 2026 YborE.com — Your Digital Guide to Historic Ybor City, Tampa.</p> 
 </footer> 
 
-<!-- AUTOMATION & SUBSCRIBER SCRIPT -->
+<!-- AUTOMATION & SEARCH JAVASCRIPT -->
 <script>
   // 1. Fetch Real-Time Weather for Ybor City
   async function fetchYborWeather() {
@@ -521,15 +514,48 @@ footer {
     }
   }
 
-  // 2. Subscriber Handler: What happens when someone subscribes
-  function handleSubscribe(event) {
-    event.preventDefault(); // Prevents page reload
-    const email = document.getElementById('subscriber-email').value;
-    
-    // Log subscription email (In production, send this via API to Mailchimp/SendGrid)
-    console.log('New Subscriber Registered:', email);
+  // 2. Real-Time Search & Filter Function
+  function filterVenues() {
+    const query = document.getElementById('search-input').value.toLowerCase().trim();
+    const category = document.getElementById('category-select').value;
+    const cards = document.querySelectorAll('#venues-grid .card');
 
-    // Hide form and show instant confirmation message
+    cards.forEach(card => {
+      const title = card.querySelector('.card-title').innerText.toLowerCase();
+      const meta = card.querySelector('.card-meta').innerText.toLowerCase();
+      const cardCategory = card.getAttribute('data-category');
+
+      // Check text match
+      const matchesSearch = query === '' || title.includes(query) || meta.includes(query);
+      
+      // Check category dropdown match
+      const matchesCategory = category === 'all' || cardCategory === category;
+
+      // Show or hide card based on filters
+      if (matchesSearch && matchesCategory) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Allow pressing "Enter" inside the search box to trigger search
+  document.getElementById('search-input').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      filterVenues();
+    }
+  });
+
+  // Also filter instantly as the user types
+  document.getElementById('search-input').addEventListener('input', filterVenues);
+  document.getElementById('category-select').addEventListener('change', filterVenues);
+
+  // 3. Subscriber Handler
+  function handleSubscribe(event) {
+    event.preventDefault();
+    const email = document.getElementById('subscriber-email').value;
+    console.log('New Subscriber Registered:', email);
     document.getElementById('subscribe-form').style.display = 'none';
     document.getElementById('subscribe-success').style.display = 'block';
   }
