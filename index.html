@@ -4,2742 +4,3570 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Ybore.com | Everything Ybor City. All in One Place.</title>
+<title>Ybore.com | Historic Streets. Electric Nights. | Ybor City Tampa</title>
 
-<meta name="description" content="Ybore.com is your independent guide to Ybor City, Tampa — nightlife, restaurants, bars, live music, events, attractions, history, parking, streetcar information, hotels, weather, maps and more.">
-<meta name="keywords" content="Ybor City, Ybor City nightlife, Ybor restaurants, Ybor bars, Ybor events, Ybor City Tampa, 7th Avenue Ybor, Ybor parking, Ybor streetcar, Ybor hotels, Ybor attractions, Ybor live music, things to do in Ybor City">
+<meta name="description" content="Discover everything Ybor City, Tampa, Florida. Nightlife, restaurants, Cuban food, concerts, festivals, local news, historic attractions, shopping, parking, streetcar, weather and interactive visitor guides.">
+
+<meta name="keywords" content="Ybor City, Ybor Tampa, Ybor nightlife, Ybor restaurants, Ybor events, Ybor City bars, Tampa nightlife, Cuban sandwich, Ybor City hotels, Ybor parking, Ybor streetcar, Ybor tourism, Ybor City news">
+
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0f1117">
-
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ybore.com/">
-<meta property="og:title" content="Ybore.com | Everything Ybor. All in One Place.">
-<meta property="og:description" content="Nightlife • Food • Events • History • Parking • Streetcar • Weather • Maps">
-
+<meta name="theme-color" content="#130b14">
 <link rel="canonical" href="https://ybore.com/">
 
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ybore.com — Historic Streets. Electric Nights.">
+<meta property="og:description" content="Everything Ybor. All in One Place.">
+<meta property="og:url" content="https://ybore.com/">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"Ybore.com",
+  "url":"https://ybore.com/",
+  "description":"Independent tourism, entertainment and community guide to Ybor City, Tampa, Florida.",
+  "inLanguage":"en-US"
+}
+</script>
+
 <style>
+
 :root{
-  --bg:#0f1117;
-  --bg2:#131720;
-  --card:#1a1d26;
-  --card2:#202530;
-  --gold:#ffb703;
-  --gold2:#ffd166;
-  --red:#e63946;
-  --green:#22c55e;
-  --blue:#38bdf8;
-  --white:#f8f9fa;
-  --muted:#a0aab8;
-  --border:#2a2e3d;
-  --shadow:0 18px 45px rgba(0,0,0,.28);
+--bg:#100b13;
+--bg2:#1b101c;
+--card:#241624;
+--card2:#30202e;
+--gold:#e8b65c;
+--gold2:#ffe1a1;
+--red:#ff405c;
+--pink:#ff42a8;
+--cyan:#37e8dd;
+--purple:#a878ff;
+--green:#63dc99;
+--white:#fff8f1;
+--muted:#c8b9c8;
+--border:#493040;
+--shadow:0 15px 40px rgba(0,0,0,.35);
 }
 
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box}
 
 html{
-  scroll-behavior:smooth;
+scroll-behavior:smooth;
+scroll-padding-top:110px;
 }
 
 body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  line-height:1.6;
-  overflow-x:hidden;
+margin:0;
+background:var(--bg);
+color:var(--white);
+font-family:Arial,Helvetica,sans-serif;
+font-size:16px;
+line-height:1.6;
 }
 
-button,
-input,
-select{
-  font:inherit;
+body.large-text{font-size:20px}
+
+body.high-contrast{
+--bg:#000;
+--bg2:#080808;
+--card:#111;
+--card2:#181818;
+--white:#fff;
+--muted:#fff;
+--gold:#ffe500;
+--gold2:#fff5a0;
+--border:#aaa;
 }
 
-button{
-  cursor:pointer;
+a{color:inherit}
+
+button,input,select,textarea{font:inherit}
+
+button{cursor:pointer}
+
+button,a,input,select,textarea{
+-webkit-tap-highlight-color:transparent;
 }
 
-a{
-  color:inherit;
+button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{
+outline:3px solid var(--cyan);
+outline-offset:4px;
 }
 
 img{
-  display:block;
-  width:100%;
+width:100%;
+display:block;
+object-fit:cover;
 }
+
+h1,h2,h3,h4,p{margin-top:0}
+
+h2{
+font-size:clamp(30px,5vw,48px);
+line-height:1.15;
+margin-bottom:12px;
+}
+
+h3{line-height:1.3}
 
 .wrap{
-  width:min(1240px,calc(100% - 36px));
-  margin:auto;
+width:min(1280px,calc(100% - 36px));
+margin:auto;
 }
 
-/* TOP LIVE BAR */
+.section{padding:72px 0}
+
+.alt{
+background:var(--bg2);
+border-block:1px solid var(--border);
+}
+
+.center{text-align:center}
+
+.muted{color:var(--muted)}
+
+.gold{color:var(--gold)}
+
+.cyan{color:var(--cyan)}
+
+.small{font-size:.86em}
+
+.hidden{display:none!important}
+
+.skip{
+position:absolute;
+left:-9999px;
+background:var(--gold);
+color:#000;
+padding:15px;
+z-index:9999;
+}
+
+.skip:focus{left:10px;top:10px}
 
 .live-bar{
-  background:var(--red);
-  color:white;
-  padding:8px 0;
-  font-size:11px;
-  font-weight:800;
+background:linear-gradient(90deg,#6c142c,#b21d45,#4b174d);
+padding:9px 0;
+font-size:.85em;
+font-weight:bold;
 }
 
 .live-inner{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:14px;
+flex-wrap:wrap;
 }
 
-.live-left{
-  display:flex;
-  gap:18px;
-  flex-wrap:wrap;
+.live-dot{
+display:inline-block;
+width:9px;
+height:9px;
+border-radius:50%;
+background:#74ffac;
+box-shadow:0 0 12px #74ffac;
+margin-right:6px;
 }
-
-.live-pill{
-  white-space:nowrap;
-}
-
-/* HEADER */
 
 header{
-  position:sticky;
-  top:0;
-  z-index:1000;
-  background:rgba(15,17,23,.96);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
+position:sticky;
+top:0;
+z-index:1000;
+background:rgba(16,11,19,.97);
+border-bottom:1px solid var(--gold);
+backdrop-filter:blur(12px);
 }
 
 .nav{
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+min-height:82px;
 }
 
 .logo{
-  text-decoration:none;
+text-decoration:none;
+white-space:nowrap;
 }
 
 .logo-main{
-  font-size:31px;
-  font-weight:950;
-  line-height:1;
-  letter-spacing:-1.5px;
+font-size:34px;
+font-weight:950;
+letter-spacing:-2px;
+line-height:1;
 }
 
-.logo-main span{
-  color:var(--gold);
-}
+.logo-main span{color:var(--gold)}
 
 .logo-small{
-  color:var(--muted);
-  text-transform:uppercase;
-  letter-spacing:.12em;
-  font-size:8px;
-  margin-top:5px;
+font-size:9px;
+letter-spacing:2px;
+text-transform:uppercase;
+color:var(--muted);
+margin-top:7px;
 }
 
 .nav-links{
-  display:flex;
-  gap:18px;
-  align-items:center;
+display:flex;
+gap:17px;
+align-items:center;
+flex-wrap:wrap;
 }
 
 .nav-links a{
-  color:#d9dee7;
-  text-decoration:none;
-  font-size:10px;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.06em;
+text-decoration:none;
+font-size:.82em;
+font-weight:bold;
 }
 
-.nav-links a:hover{
-  color:var(--gold);
+.nav-links a:hover{color:var(--gold)}
+
+.nav-tools{
+display:flex;
+gap:7px;
 }
 
 .btn{
-  display:inline-block;
-  border:0;
-  border-radius:6px;
-  padding:12px 17px;
-  text-decoration:none;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  transition:.2s;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+padding:12px 19px;
+border:1px solid transparent;
+border-radius:8px;
+background:var(--gold);
+color:#201208;
+text-decoration:none;
+font-weight:800;
+font-size:.88em;
+transition:.2s;
+text-align:center;
 }
 
 .btn:hover{
-  transform:translateY(-2px);
+filter:brightness(1.12);
+transform:translateY(-2px);
 }
 
-.btn-gold{
-  background:var(--gold);
-  color:#111;
+.btn.red{
+background:linear-gradient(135deg,#c7204b,#ff405c);
+color:white;
 }
 
-.btn-red{
-  background:var(--red);
-  color:white;
+.btn.dark{
+background:var(--card2);
+color:var(--white);
+border-color:var(--border);
 }
 
-.btn-dark{
-  background:#202530;
-  color:white;
-  border:1px solid var(--border);
+.btn.outline{
+background:transparent;
+border-color:var(--gold);
+color:var(--gold2);
 }
 
-.btn-outline{
-  background:transparent;
-  color:white;
-  border:1px solid rgba(255,255,255,.25);
+.btn.cyan-btn{
+background:var(--cyan);
+color:#071b19;
 }
 
-/* HERO */
+.btn.small-btn{
+padding:8px 12px;
+font-size:.8em;
+}
+
+.menu-btn{display:none}
 
 .hero{
-  position:relative;
-  min-height:520px;
-  display:flex;
-  align-items:center;
-  text-align:center;
-  background:
-    linear-gradient(180deg,rgba(8,10,15,.30),rgba(15,17,23,.98)),
-    url("https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1800&q=85")
-    center/cover;
-  border-bottom:1px solid var(--border);
+min-height:650px;
+display:grid;
+place-items:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+background:
+linear-gradient(180deg,rgba(13,6,17,.28),rgba(18,8,18,.9)),
+url("https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=2200&q=85")
+center/cover;
+}
+
+.hero:after{
+content:"";
+position:absolute;
+inset:0;
+pointer-events:none;
+background:radial-gradient(ellipse at center,transparent 20%,rgba(12,5,14,.5));
 }
 
 .hero-content{
-  width:100%;
-  padding:80px 0 70px;
+position:relative;
+z-index:1;
+padding:85px 0;
 }
 
 .hero-kicker{
-  display:inline-block;
-  background:rgba(0,0,0,.48);
-  border:1px solid rgba(255,183,3,.5);
-  color:var(--gold2);
-  padding:6px 13px;
-  border-radius:30px;
-  font-size:9px;
-  font-weight:900;
-  letter-spacing:.16em;
-  text-transform:uppercase;
+display:inline-block;
+padding:7px 17px;
+border:1px solid var(--gold);
+border-radius:30px;
+background:#190d1bd9;
+color:var(--gold2);
+font-size:.75em;
+font-weight:bold;
+letter-spacing:2px;
 }
 
 .hero-brand{
-  font-size:clamp(55px,10vw,104px);
-  font-weight:950;
-  color:white;
-  line-height:.95;
-  margin:20px 0 10px;
-  letter-spacing:-5px;
-  text-shadow:0 8px 30px rgba(0,0,0,.8);
+font-size:clamp(65px,12vw,135px);
+font-weight:950;
+letter-spacing:-6px;
+line-height:1;
+margin:24px 0 15px;
+text-shadow:0 8px 35px #000;
 }
 
 .hero-brand span{
-  color:var(--gold);
+color:var(--gold);
+text-shadow:0 0 35px #e8b65c66;
 }
 
 .hero h1{
-  font-size:clamp(25px,4vw,42px);
-  line-height:1.1;
-  margin-bottom:12px;
+font-size:clamp(28px,5vw,54px);
+line-height:1.15;
+margin-bottom:12px;
 }
 
 .hero p{
-  max-width:760px;
-  margin:auto;
-  color:#d0d4dc;
-  font-size:15px;
+max-width:800px;
+margin:0 auto 25px;
+color:#f0dce9;
 }
 
-.hero-buttons{
-  display:flex;
-  justify-content:center;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-top:26px;
+.actions{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+align-items:center;
 }
 
-/* QUICK NAV */
+.hero .actions{justify-content:center}
+
+.hero-search{
+max-width:760px;
+margin:30px auto 0;
+display:flex;
+gap:8px;
+background:#1c111ce8;
+padding:10px;
+border:1px solid var(--gold);
+border-radius:12px;
+}
+
+input,select,textarea{
+width:100%;
+min-width:0;
+background:#130e17;
+border:1px solid var(--border);
+border-radius:8px;
+color:var(--white);
+padding:13px;
+}
+
+input::placeholder,textarea::placeholder{
+color:#b8a7b9;
+}
+
+.hero-search input{flex:1}
 
 .quick-nav{
-  background:#090c12;
-  border-bottom:1px solid var(--border);
+background:#160d18;
+border-bottom:1px solid var(--border);
 }
 
 .quick-grid{
-  display:grid;
-  grid-template-columns:repeat(8,1fr);
+display:grid;
+grid-template-columns:repeat(8,1fr);
 }
 
 .quick-item{
-  text-align:center;
-  text-decoration:none;
-  padding:20px 7px;
-  border-right:1px solid var(--border);
-  transition:.2s;
-}
-
-.quick-item:last-child{
-  border-right:0;
+padding:22px 8px;
+text-align:center;
+text-decoration:none;
+border-right:1px solid var(--border);
 }
 
 .quick-item:hover{
-  background:var(--card);
+background:var(--card);
+color:var(--gold);
 }
 
-.quick-icon{
-  font-size:24px;
+.quick-item span{
+display:block;
+font-size:30px;
 }
 
 .quick-item strong{
-  display:block;
-  font-size:10px;
-  margin-top:4px;
-}
-
-.quick-item small{
-  display:block;
-  color:var(--muted);
-  font-size:8px;
-}
-
-/* GENERAL */
-
-.section{
-  padding:72px 0;
-}
-
-.alt{
-  background:var(--bg2);
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
+display:block;
+font-size:.85em;
 }
 
 .section-head{
-  text-align:center;
-  margin-bottom:34px;
+text-align:center;
+max-width:850px;
+margin:0 auto 34px;
 }
 
 .kicker{
-  color:var(--gold);
-  font-size:9px;
-  text-transform:uppercase;
-  letter-spacing:.18em;
-  font-weight:900;
+color:var(--gold);
+font-weight:bold;
+letter-spacing:3px;
+font-size:.72em;
+text-transform:uppercase;
+margin-bottom:9px;
 }
 
-.section-head h2{
-  font-size:clamp(29px,5vw,43px);
-  margin:5px 0;
-  letter-spacing:-1px;
-}
-
-.section-head p{
-  max-width:720px;
-  margin:auto;
-  color:var(--muted);
-  font-size:13px;
-}
+.section-head p{color:var(--muted)}
 
 .line{
-  width:55px;
-  height:2px;
-  background:var(--gold);
-  margin:14px auto;
+height:3px;
+width:65px;
+background:linear-gradient(90deg,var(--gold),var(--pink));
+margin:18px auto;
 }
 
-/* YBOR NOW */
-
-.now-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
+.grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:18px;
 }
 
-.now-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:20px;
-  min-height:170px;
-  transition:.2s;
+.grid.four{
+grid-template-columns:repeat(4,minmax(0,1fr));
 }
 
-.now-card:hover{
-  border-color:var(--gold);
-  transform:translateY(-2px);
+.grid.two{
+grid-template-columns:repeat(2,minmax(0,1fr));
 }
 
-.now-icon{
-  font-size:27px;
+.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:14px;
+overflow:hidden;
+box-shadow:var(--shadow);
 }
 
-.now-card h3{
-  font-size:15px;
-  margin:7px 0 3px;
+.card:hover{border-color:var(--gold)}
+
+.card img{height:210px}
+
+.card-body{padding:21px}
+
+.card-body h3{margin-bottom:8px}
+
+.card-body p{
+color:var(--muted);
+font-size:.92em;
 }
 
-.now-value{
-  color:var(--gold2);
-  font-size:18px;
-  font-weight:900;
-  margin-bottom:5px;
+.icon{
+font-size:35px;
+margin-bottom:10px;
 }
 
-.now-card p{
-  color:var(--muted);
-  font-size:10px;
-  min-height:44px;
+.value{
+font-size:1.6em;
+font-weight:900;
+color:var(--gold2);
 }
 
-/* TONIGHT */
-
-.tonight{
-  background:
-    radial-gradient(circle at top right,rgba(230,57,70,.14),transparent 35%),
-    var(--card);
-  border:1px solid var(--border);
-  border-left:5px solid var(--red);
-  border-radius:10px;
-  padding:26px;
-}
-
-.tonight-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:9px;
-  margin-top:20px;
-}
-
-.tonight-btn{
-  background:#11151d;
-  border:1px solid var(--border);
-  color:white;
-  border-radius:6px;
-  padding:16px 10px;
-  text-align:center;
-  font-weight:800;
-  font-size:11px;
-  transition:.2s;
-}
-
-.tonight-btn:hover{
-  border-color:var(--gold);
-  color:var(--gold);
-}
-
-/* CATEGORY CARDS */
-
-.category-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:14px;
+.tag{
+display:inline-block;
+font-size:.72em;
+font-weight:bold;
+letter-spacing:1px;
+text-transform:uppercase;
+color:var(--gold);
+margin-bottom:7px;
 }
 
 .category{
-  position:relative;
-  min-height:270px;
-  overflow:hidden;
-  border-radius:9px;
-  border:1px solid var(--border);
-  cursor:pointer;
-  background:#111;
+position:relative;
+height:290px;
+overflow:hidden;
+border-radius:14px;
+border:1px solid var(--border);
+background:var(--card);
+display:block;
+width:100%;
+text-align:left;
+color:white;
+padding:0;
 }
 
 .category img{
-  height:270px;
-  object-fit:cover;
-  transition:.45s;
+height:100%;
+transition:.45s;
 }
 
-.category:hover img{
-  transform:scale(1.05);
-}
+.category:hover img{transform:scale(1.07)}
 
 .category-overlay{
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  padding:20px;
-  background:linear-gradient(transparent 25%,rgba(0,0,0,.94));
-}
-
-.category-overlay small{
-  color:var(--gold);
-  text-transform:uppercase;
-  letter-spacing:.12em;
-  font-weight:900;
-  font-size:8px;
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+padding:22px;
+background:linear-gradient(transparent 15%,rgba(0,0,0,.95));
 }
 
 .category-overlay h3{
-  font-size:20px;
-  margin:2px 0;
+font-size:25px;
+margin:0 0 4px;
 }
 
 .category-overlay p{
-  color:#d2d5da;
-  font-size:10px;
+margin:0;
+font-size:.85em;
+color:#eee;
 }
 
-/* FEATURED VENUES */
-
-.search-panel{
-  background:var(--card);
-  border:1px solid var(--border);
-  padding:14px;
-  border-radius:8px;
-  display:grid;
-  grid-template-columns:2fr 1fr auto;
-  gap:8px;
-  margin-bottom:22px;
+.neon-section{
+background:
+radial-gradient(circle at 10% 20%,#53134566,transparent 45%),
+radial-gradient(circle at 90% 80%,#183f5766,transparent 45%),
+#110b18;
 }
 
-.search-panel input,
-.search-panel select{
-  background:#11151d;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:5px;
-  padding:12px;
-  outline:none;
+.neon-title{
+color:#fff;
+text-shadow:0 0 12px var(--pink),0 0 30px var(--pink);
 }
 
-.search-panel input:focus,
-.search-panel select:focus{
-  border-color:var(--gold);
+.feature-banner{
+display:grid;
+grid-template-columns:1fr 1fr;
+overflow:hidden;
+border:1px solid var(--gold);
+border-radius:18px;
+background:var(--card);
 }
 
-.venue-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
+.feature-banner img{
+height:100%;
+min-height:320px;
+}
+
+.feature-content{padding:38px}
+
+.feature-content h3{
+font-size:clamp(27px,4vw,40px);
+color:var(--gold2);
+}
+
+.filter-panel{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:12px;
+padding:17px;
+margin-bottom:20px;
+display:grid;
+grid-template-columns:2fr 1fr auto auto;
+gap:10px;
+}
+
+.chips{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-bottom:20px;
+}
+
+.chip{
+padding:9px 15px;
+border:1px solid var(--border);
+border-radius:30px;
+background:var(--card);
+color:var(--white);
+font-size:.85em;
+}
+
+.chip.active{
+background:var(--gold);
+color:#160b12;
+border-color:var(--gold);
+font-weight:bold;
 }
 
 .venue-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:9px;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  transition:.2s;
+display:flex;
+flex-direction:column;
 }
 
-.venue-card:hover{
-  transform:translateY(-3px);
-  border-color:var(--gold);
-  box-shadow:var(--shadow);
+.venue-card .card-body{
+display:flex;
+flex-direction:column;
+flex:1;
 }
 
-.venue-card img{
-  height:190px;
-  object-fit:cover;
+.venue-card .actions{margin-top:auto}
+
+.venue-card img{height:180px}
+
+.venue-name{font-size:1.25em}
+
+.venue-address{
+color:var(--muted);
+font-size:.85em;
+margin-bottom:12px;
 }
 
-.venue-body{
-  padding:17px;
-  display:flex;
-  flex-direction:column;
-  flex:1;
+.favorite{
+background:transparent;
+border:1px solid var(--border);
+color:var(--gold);
+padding:8px 12px;
+border-radius:7px;
 }
 
-.venue-tag{
-  color:var(--gold);
-  font-size:8px;
-  font-weight:900;
-  text-transform:uppercase;
-  letter-spacing:.1em;
+.favorite.saved{
+background:var(--gold);
+color:#1b1010;
 }
 
-.venue-body h3{
-  font-size:18px;
-  margin:4px 0;
+.status{
+padding:12px 15px;
+background:var(--card);
+border-left:3px solid var(--cyan);
+margin:14px 0;
+border-radius:6px;
+color:var(--muted);
 }
 
-.venue-body p{
-  color:var(--muted);
-  font-size:10px;
-  margin-bottom:14px;
+#map{
+height:520px;
+border-radius:15px;
+border:1px solid var(--border);
+background:var(--card);
+z-index:1;
 }
 
-.venue-actions{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-  margin-top:auto;
+.leaflet-popup-content{
+color:#111;
+font-size:14px;
 }
 
-.small-btn{
-  display:inline-block;
-  background:#11151d;
-  border:1px solid var(--border);
-  color:white;
-  border-radius:5px;
-  padding:8px 10px;
-  font-size:8px;
-  font-weight:900;
-  text-decoration:none;
-  text-transform:uppercase;
+.leaflet-popup-content a{color:#0758a5}
+
+.panel{
+padding:25px;
+border-radius:13px;
+background:var(--card);
+border:1px solid var(--border);
 }
 
-.small-btn:hover{
-  border-color:var(--gold);
-  color:var(--gold);
-}
-
-.no-results{
-  display:none;
-  grid-column:1/-1;
-  padding:30px;
-  background:var(--card);
-  border:1px dashed var(--border);
-  border-radius:8px;
-  text-align:center;
-  color:var(--muted);
-}
-
-/* PLAN MY YBOR */
-
-.planner{
-  display:grid;
-  grid-template-columns:1fr 1.4fr;
-  gap:20px;
-}
-
-.planner-controls,
-.planner-result{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:25px;
-}
-
-.planner-result{
-  border-left:4px solid var(--gold);
-}
-
-.field{
-  margin-bottom:13px;
-}
+.field{margin-bottom:15px}
 
 .field label{
-  display:block;
-  color:var(--gold);
-  font-size:8px;
-  font-weight:900;
-  text-transform:uppercase;
-  letter-spacing:.1em;
-  margin-bottom:5px;
+display:block;
+font-weight:bold;
+color:var(--gold2);
+margin-bottom:6px;
 }
 
-.field select{
-  width:100%;
-  background:#11151d;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:5px;
-  padding:12px;
+.forecast{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:8px;
+margin-top:20px;
 }
 
-.plan-title{
-  color:var(--gold2);
-  font-size:23px;
-  font-weight:900;
-  margin-bottom:12px;
+.forecast-day{
+padding:15px 7px;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:10px;
+text-align:center;
 }
 
-.plan-list{
-  display:grid;
-  gap:8px;
+.forecast-day .weather-icon{
+font-size:29px;
 }
 
-.plan-item{
-  display:grid;
-  grid-template-columns:78px 1fr;
-  gap:10px;
-  background:#11151d;
-  border:1px solid var(--border);
-  border-radius:6px;
-  padding:11px;
+.news-item{
+padding:17px 0;
+border-bottom:1px solid var(--border);
 }
 
-.plan-time{
-  color:var(--gold);
-  font-weight:900;
-  font-size:10px;
+.news-item:last-child{border-bottom:0}
+
+.news-item a{
+color:var(--gold2);
+font-weight:bold;
+text-decoration:none;
 }
 
-.plan-text{
-  font-size:11px;
-  color:#d7dbe2;
+.news-item a:hover{text-decoration:underline}
+
+.timeline{
+border-left:3px solid var(--gold);
+margin-left:10px;
+padding-left:25px;
 }
 
-/* HISTORY */
-
-.history-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:14px;
+.timeline-item{
+position:relative;
+padding:0 0 25px;
 }
 
-.history-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:9px;
-  overflow:hidden;
+.timeline-item:before{
+content:"";
+position:absolute;
+width:13px;
+height:13px;
+border-radius:50%;
+background:var(--gold);
+left:-33px;
+top:8px;
 }
 
-.history-card img{
-  height:180px;
-  object-fit:cover;
+.timeline-item strong{
+color:var(--gold);
+font-size:1.2em;
 }
 
-.history-body{
-  padding:16px;
+.timeline-item p{
+color:var(--muted);
+margin:5px 0;
 }
 
-.history-body h3{
-  font-size:16px;
+.plan-row{
+padding:15px;
+background:var(--bg);
+border:1px solid var(--border);
+border-radius:8px;
+margin:9px 0;
 }
 
-.history-body p{
-  color:var(--muted);
-  font-size:10px;
-  margin:6px 0 12px;
+.plan-row strong{color:var(--gold)}
+
+.check-row{
+display:flex;
+align-items:flex-start;
+gap:12px;
+padding:12px 0;
+border-bottom:1px solid var(--border);
 }
 
-/* GETTING AROUND */
-
-.transport-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
+.check-row input{
+width:21px;
+height:21px;
+flex-shrink:0;
+accent-color:var(--gold);
 }
 
-.transport{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:21px;
+.result-box{
+background:var(--bg);
+border:1px solid var(--gold);
+border-radius:10px;
+padding:20px;
+text-align:center;
+margin-top:18px;
 }
 
-.transport-icon{
-  font-size:28px;
+.result-box strong{
+display:block;
+font-size:2em;
+color:var(--gold);
 }
 
-.transport h3{
-  margin:7px 0 4px;
+.gallery{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
 }
 
-.transport p{
-  color:var(--muted);
-  font-size:10px;
-  min-height:50px;
+.gallery figure{
+margin:0;
+overflow:hidden;
+border-radius:12px;
+background:var(--card);
+border:1px solid var(--border);
 }
 
-/* EVENTS */
-
-.events-box{
-  display:grid;
-  grid-template-columns:1.2fr 1fr;
-  gap:18px;
+.gallery img{
+height:240px;
 }
 
-.event-main,
-.event-side{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:24px;
+.gallery figcaption{
+padding:12px;
+font-size:.85em;
+color:var(--muted);
 }
 
-.event-main{
-  border-top:4px solid var(--red);
+.quiz-answer{
+display:block;
+width:100%;
+margin:9px 0;
+padding:13px;
+text-align:left;
+background:var(--bg);
+color:var(--white);
+border:1px solid var(--border);
+border-radius:8px;
 }
 
-.event-main h3,
-.event-side h3{
-  font-size:22px;
-  margin-bottom:7px;
+.quiz-answer:hover{border-color:var(--gold)}
+
+.quiz-answer.correct{
+border-color:var(--green);
+background:#143d2c;
 }
 
-.event-main p,
-.event-side p{
-  color:var(--muted);
-  font-size:11px;
-  margin-bottom:15px;
+.quiz-answer.wrong{
+border-color:var(--red);
+background:#451b2a;
 }
 
-/* MAP */
-
-.map-box{
-  background:
-    radial-gradient(circle at 30% 30%,rgba(255,183,3,.08),transparent 30%),
-    var(--card);
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:28px;
-  text-align:center;
+.quiz-answer:disabled{
+cursor:default;
+opacity:.85;
 }
 
-.map-icon{
-  font-size:50px;
+.contact-card{
+text-decoration:none;
+display:block;
+padding:24px;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:12px;
 }
 
-.map-box h3{
-  font-size:26px;
+.contact-card:hover{
+border-color:var(--gold);
 }
 
-.map-box p{
-  color:var(--muted);
-  max-width:650px;
-  margin:6px auto 18px;
-  font-size:11px;
+.contact-card h3{
+color:var(--gold2);
+margin-bottom:6px;
 }
-
-.map-buttons{
-  display:flex;
-  justify-content:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-/* DISCLAIMER */
-
-.disclaimer{
-  background:#151821;
-  border:1px solid var(--border);
-  border-left:4px solid var(--red);
-  border-radius:7px;
-  padding:22px;
-  color:var(--muted);
-  font-size:10px;
-}
-
-.disclaimer strong{
-  color:white;
-}
-
-/* FOOTER */
 
 footer{
-  background:#080b10;
-  border-top:2px solid var(--gold);
-  padding:45px 0 22px;
+background:#080609;
+border-top:2px solid var(--gold);
+padding:50px 0 25px;
 }
 
 .footer-grid{
-  display:grid;
-  grid-template-columns:2fr 1fr 1fr;
-  gap:30px;
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:30px;
 }
 
-.footer-brand{
-  font-size:29px;
-  font-weight:950;
+.footer-grid a{
+display:block;
+text-decoration:none;
+color:var(--muted);
+margin-bottom:9px;
 }
 
-.footer-brand span{
-  color:var(--gold);
+.footer-grid a:hover{color:var(--gold)}
+
+.footer-grid h4{color:var(--gold)}
+
+.legal{
+margin-top:25px;
+padding:20px;
+border:1px solid var(--border);
+border-radius:9px;
+color:var(--muted);
+font-size:.85em;
 }
 
-footer p,
-footer a{
-  color:var(--muted);
-  font-size:10px;
+dialog{
+max-width:750px;
+width:calc(100% - 30px);
+max-height:85vh;
+overflow:auto;
+background:var(--card);
+color:var(--white);
+border:1px solid var(--gold);
+border-radius:15px;
+padding:25px;
 }
 
-footer h4{
-  color:white;
-  margin-bottom:9px;
-  text-transform:uppercase;
-  letter-spacing:.1em;
-  font-size:9px;
+dialog::backdrop{
+background:#000c;
 }
 
-footer a{
-  display:block;
-  text-decoration:none;
-  margin-bottom:7px;
+.dialog-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+margin-bottom:15px;
 }
 
-footer a:hover{
-  color:var(--gold);
+.toast{
+position:fixed;
+bottom:25px;
+left:50%;
+transform:translateX(-50%);
+z-index:3000;
+background:var(--gold);
+color:#150b13;
+padding:13px 22px;
+border-radius:10px;
+font-weight:bold;
+max-width:90%;
+box-shadow:var(--shadow);
 }
 
-.footer-legal{
-  border:1px solid var(--border);
-  padding:17px;
-  margin-top:27px;
-  color:#747d8c;
-  font-size:9px;
-  line-height:1.7;
+.back-top{
+position:fixed;
+bottom:20px;
+right:20px;
+z-index:900;
+width:45px;
+height:45px;
+border:1px solid var(--gold);
+background:#1c101d;
+color:var(--gold);
+border-radius:50%;
+font-size:20px;
 }
-
-.copyright{
-  border-top:1px solid var(--border);
-  margin-top:18px;
-  padding-top:15px;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  color:#626b78;
-  font-size:9px;
-}
-
-/* RESPONSIVE */
 
 @media(max-width:1050px){
-
-  .quick-grid{
-    grid-template-columns:repeat(4,1fr);
-  }
-
-  .now-grid,
-  .category-grid,
-  .history-grid,
-  .transport-grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .venue-grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-
+.nav-links{gap:10px}
+.grid.four{grid-template-columns:repeat(2,1fr)}
+.quick-grid{grid-template-columns:repeat(4,1fr)}
+.gallery{grid-template-columns:repeat(2,1fr)}
 }
 
 @media(max-width:800px){
-
-  .nav-links{
-    display:none;
-  }
-
-  .tonight-grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .planner,
-  .events-box{
-    grid-template-columns:1fr;
-  }
-
+.menu-btn{display:inline-flex}
+.nav-links{
+display:none;
+position:absolute;
+top:100%;
+left:0;
+right:0;
+padding:20px;
+background:var(--bg);
+border-bottom:1px solid var(--gold);
+}
+.nav-links.open{display:flex}
+.nav-links a{padding:8px}
+.grid{grid-template-columns:repeat(2,1fr)}
+.feature-banner{grid-template-columns:1fr}
+.feature-banner img{height:300px;min-height:0}
+.filter-panel{grid-template-columns:1fr 1fr}
+.forecast{grid-template-columns:repeat(4,1fr)}
+.footer-grid{grid-template-columns:1fr 1fr}
+.hero{min-height:550px}
 }
 
-@media(max-width:600px){
-
-  .wrap{
-    width:min(100% - 24px,1240px);
-  }
-
-  .nav>.btn{
-    display:none;
-  }
-
-  .hero{
-    min-height:auto;
-  }
-
-  .hero-content{
-    padding:65px 0;
-  }
-
-  .hero-brand{
-    letter-spacing:-3px;
-  }
-
-  .quick-grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .now-grid,
-  .category-grid,
-  .venue-grid,
-  .history-grid,
-  .transport-grid,
-  .footer-grid{
-    grid-template-columns:1fr;
-  }
-
-  .search-panel{
-    grid-template-columns:1fr;
-  }
-
-  .live-inner{
-    justify-content:center;
-    text-align:center;
-  }
-
+@media(max-width:550px){
+.wrap{width:calc(100% - 24px)}
+.section{padding:48px 0}
+.grid,.grid.two,.grid.four{grid-template-columns:1fr}
+.quick-grid{grid-template-columns:repeat(4,1fr)}
+.quick-item{padding:14px 3px}
+.quick-item span{font-size:24px}
+.quick-item strong{font-size:11px}
+.hero-brand{letter-spacing:-3px}
+.hero-search{flex-direction:column}
+.hero-content{padding:65px 0}
+.filter-panel{grid-template-columns:1fr}
+.forecast{grid-template-columns:repeat(2,1fr)}
+.gallery{grid-template-columns:1fr 1fr}
+.gallery img{height:160px}
+.footer-grid{grid-template-columns:1fr}
+.logo-main{font-size:27px}
+.logo-small{font-size:7px}
+.nav{gap:8px}
+.nav-tools{gap:4px}
+.nav-tools .btn{padding:8px}
+.feature-content{padding:24px}
+.live-inner{justify-content:center}
+#map{height:400px}
 }
+
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*:before,*:after{
+transition:none!important;
+animation:none!important;
+}
+}
+
 </style>
 </head>
 
 <body>
 
-<!-- LIVE BAR -->
+<a class="skip" href="#main">Skip to main content</a>
 
 <div class="live-bar">
-  <div class="wrap live-inner">
-
-    <div class="live-left">
-      <span class="live-pill">🔥 YBOR NOW</span>
-      <span class="live-pill" id="ybor-time">Tampa Time: --:--</span>
-      <span class="live-pill" id="ybor-date">Loading Date...</span>
-    </div>
-
-    <div id="live-weather">
-      Ybor Weather: Loading...
-    </div>
-
-  </div>
+<div class="wrap live-inner">
+<span><span class="live-dot"></span> YBOR LIVE</span>
+<span id="clock">Tampa local time</span>
+<span id="topWeather">Loading weather...</span>
+<a href="https://fl511.com/" target="_blank" rel="noopener">🚦 Traffic</a>
+<a href="https://www.tecolinestreetcar.org/" target="_blank" rel="noopener">🚋 Streetcar</a>
+<a href="#news">📰 News</a>
+</div>
 </div>
 
-<!-- HEADER -->
-
 <header>
+<div class="wrap nav">
 
-  <div class="wrap nav">
+<a class="logo" href="#">
+<div class="logo-main">Ybor<span>E</span>.com</div>
+<div class="logo-small">Historic Streets. Electric Nights.</div>
+</a>
 
-    <a href="#" class="logo">
-      <div class="logo-main">Ybor<span>E</span>.com</div>
-      <div class="logo-small">Everything Ybor • All in One Place</div>
-    </a>
+<nav class="nav-links" id="navigation" aria-label="Main navigation">
+<a href="#tonight">Nightlife</a>
+<a href="#directory">Directory</a>
+<a href="#dining">Dining</a>
+<a href="#events">Events</a>
+<a href="#history">History</a>
+<a href="#news">News</a>
+<a href="#mapSection">Map</a>
+<a href="#myYbor">My Ybor</a>
+</nav>
 
-    <nav class="nav-links">
-      <a href="#now">Ybor Now</a>
-      <a href="#tonight">Tonight</a>
-      <a href="#explore">Explore</a>
-      <a href="#planner">Plan</a>
-      <a href="#history">History</a>
-      <a href="#getting-around">Getting Around</a>
-    </nav>
+<div class="nav-tools">
+<button class="btn dark small-btn" id="textButton" aria-label="Toggle large text" aria-pressed="false">A+</button>
+<button class="btn dark small-btn" id="contrastButton" aria-label="Toggle high contrast" aria-pressed="false">◐</button>
+<button class="btn menu-btn" id="menuButton" aria-expanded="false" aria-controls="navigation">☰</button>
+</div>
 
-    <a href="#tonight" class="btn btn-gold">
-      Explore Ybor
-    </a>
-
-  </div>
-
+</div>
 </header>
 
-<!-- HERO -->
+<main id="main">
 
 <section class="hero">
+<div class="wrap hero-content">
 
-  <div class="wrap hero-content">
+<div class="hero-kicker">HISTORIC YBOR CITY • TAMPA, FLORIDA</div>
 
-    <div class="hero-kicker">
-      Historic Ybor City • Tampa, Florida
-    </div>
+<div class="hero-brand">Ybor<span>E</span>.com</div>
 
-    <div class="hero-brand">
-      Ybor<span>E</span>.com
-    </div>
+<h1>Historic Streets. Electric Nights.</h1>
 
-    <h1>
-      EVERYTHING YBOR. ALL IN ONE PLACE.
-    </h1>
+<p>Discover Ybor. Experience Ybor. Live Ybor.</p>
 
-    <p>
-      Nightlife • Food • Events • Live Music • History • Attractions •
-      Parking • Streetcar • Hotels • Weather • Maps
-    </p>
+<p>Nightlife • Restaurants • Concerts • Culture • Shopping • Events • History • Local News</p>
 
-    <div class="hero-buttons">
+<div class="actions">
+<a class="btn red" href="#tonight">🔥 Ybor Tonight</a>
+<a class="btn" href="#directory">Explore Ybor</a>
+<a class="btn outline" href="#planner">Plan My Visit</a>
+</div>
 
-      <a href="#tonight" class="btn btn-red">
-        🔥 Ybor Tonight
-      </a>
+<form class="hero-search" id="heroSearch">
+<input id="heroQuery" aria-label="Search Ybor City" placeholder="Search restaurants, nightlife, Cuban food, hotels...">
+<button class="btn" type="submit">🔍 Search Ybor</button>
+</form>
 
-      <a href="#explore" class="btn btn-gold">
-        Explore Ybor
-      </a>
-
-      <a href="#planner" class="btn btn-outline">
-        Plan My Ybor Visit
-      </a>
-
-    </div>
-
-  </div>
-
+</div>
 </section>
 
-<!-- QUICK NAVIGATION -->
-
-<section class="quick-nav">
-
-  <div class="wrap quick-grid">
-
-    <a href="#tonight" class="quick-item">
-      <div class="quick-icon">🔥</div>
-      <strong>Tonight</strong>
-      <small>What's happening</small>
-    </a>
-
-    <a href="#explore" class="quick-item">
-      <div class="quick-icon">🍽️</div>
-      <strong>Eat</strong>
-      <small>Restaurants & cafés</small>
-    </a>
-
-    <a href="#explore" class="quick-item">
-      <div class="quick-icon">🍺</div>
-      <strong>Nightlife</strong>
-      <small>Bars & clubs</small>
-    </a>
-
-    <a href="#events" class="quick-item">
-      <div class="quick-icon">🎟️</div>
-      <strong>Events</strong>
-      <small>What's coming up</small>
-    </a>
-
-    <a href="#history" class="quick-item">
-      <div class="quick-icon">🏛️</div>
-      <strong>History</strong>
-      <small>Historic Ybor</small>
-    </a>
-
-    <a href="#getting-around" class="quick-item">
-      <div class="quick-icon">🚋</div>
-      <strong>Streetcar</strong>
-      <small>Getting around</small>
-    </a>
-
-    <a href="#getting-around" class="quick-item">
-      <div class="quick-icon">🅿️</div>
-      <strong>Parking</strong>
-      <small>Find parking</small>
-    </a>
-
-    <a href="#map" class="quick-item">
-      <div class="quick-icon">📍</div>
-      <strong>Map</strong>
-      <small>Explore Ybor</small>
-    </a>
-
-  </div>
-
-</section>
-
-<!-- YBOR NOW -->
+<div class="quick-nav">
+<div class="wrap quick-grid">
+<a class="quick-item" href="#tonight"><span>🌙</span><strong>Nightlife</strong></a>
+<a class="quick-item" href="#dining"><span>🍽️</span><strong>Dining</strong></a>
+<a class="quick-item" href="#events"><span>🎟️</span><strong>Events</strong></a>
+<a class="quick-item" href="#history"><span>🏛️</span><strong>History</strong></a>
+<a class="quick-item" href="#free"><span>🆓</span><strong>Free Ybor</strong></a>
+<a class="quick-item" href="#transport"><span>🚋</span><strong>Travel</strong></a>
+<a class="quick-item" href="#news"><span>📰</span><strong>News</strong></a>
+<a class="quick-item" href="#myYbor"><span>❤️</span><strong>My Ybor</strong></a>
+</div>
+</div>
 
 <section class="section" id="now">
+<div class="wrap">
 
-  <div class="wrap">
+<div class="section-head">
+<div class="kicker">Your local connection</div>
+<h2>Ybor Right Now</h2>
+<div class="line"></div>
+<p>Everything you need before heading into historic Ybor City.</p>
+</div>
 
-    <div class="section-head">
-      <div class="kicker">Live Local Information</div>
-      <h2>Ybor Now</h2>
-      <div class="line"></div>
-      <p>
-        Quick information and useful links before you head to Ybor City.
-      </p>
-    </div>
+<div class="grid four">
 
-    <div class="now-grid">
+<div class="card card-body">
+<div class="icon">🕒</div>
+<h3>Local Time</h3>
+<div class="value" id="bigClock">--:--</div>
+<p id="localDate">Tampa, Florida</p>
+</div>
 
-      <div class="now-card">
-        <div class="now-icon">🕐</div>
-        <h3>Ybor Time</h3>
-        <div class="now-value" id="big-time">--:--</div>
-        <p>Current local time in Ybor City and Tampa.</p>
-      </div>
+<div class="card card-body">
+<div class="icon" id="currentWeatherIcon">☀️</div>
+<h3>Current Weather</h3>
+<div class="value" id="bigWeather">Loading...</div>
+<p id="weatherDetails">Weather information from Open-Meteo.</p>
+</div>
 
-      <div class="now-card">
-        <div class="now-icon">☀️</div>
-        <h3>Weather</h3>
-        <div class="now-value" id="big-weather">Loading...</div>
-        <p>Current Ybor City weather from Open-Meteo.</p>
-        <button class="small-btn" onclick="openWeather()">
-          Forecast
-        </button>
-      </div>
+<div class="card card-body">
+<div class="icon">🌅</div>
+<h3>Today's Sunset</h3>
+<div class="value" id="sunset">--</div>
+<p>Plan your evening in Ybor.</p>
+</div>
 
-      <div class="now-card">
-        <div class="now-icon">🎉</div>
-        <h3>Events</h3>
-        <div class="now-value">What's On?</div>
-        <p>Check current and upcoming Ybor City events.</p>
-        <button class="small-btn" onclick="openYborEvents()">
-          Today's Events
-        </button>
-      </div>
+<div class="card card-body">
+<div class="icon">🚦</div>
+<h3>Traffic & Travel</h3>
+<div class="value">Travel Updates</div>
+<p>Check official Florida traffic information.</p>
+<a class="btn small-btn" href="https://fl511.com/" target="_blank" rel="noopener">View Traffic</a>
+</div>
 
-      <div class="now-card">
-        <div class="now-icon">🚗</div>
-        <h3>Traffic</h3>
-        <div class="now-value">Live Map</div>
-        <p>Check traffic conditions before heading into Ybor.</p>
-        <button class="small-btn" onclick="openTraffic()">
-          View Traffic
-        </button>
-      </div>
+</div>
 
-      <div class="now-card">
-        <div class="now-icon">🅿️</div>
-        <h3>Parking</h3>
-        <div class="now-value">Find Parking</div>
-        <p>Locate public parking and garages around Ybor City.</p>
-        <button class="small-btn" onclick="openParking()">
-          Parking Map
-        </button>
-      </div>
+<div class="forecast" id="forecast"></div>
+<p class="small muted" id="weatherStatus">Retrieving local forecast...</p>
 
-      <div class="now-card">
-        <div class="now-icon">🚋</div>
-        <h3>Streetcar</h3>
-        <div class="now-value">TECO Line</div>
-        <p>Official streetcar information, schedules and service details.</p>
-        <button class="small-btn" onclick="openStreetcar()">
-          Streetcar Info
-        </button>
-      </div>
-
-      <div class="now-card">
-        <div class="now-icon">📍</div>
-        <h3>Ybor Map</h3>
-        <div class="now-value">Explore</div>
-        <p>Restaurants, nightlife, attractions and businesses.</p>
-        <button class="small-btn" onclick="openYborMap()">
-          Open Map
-        </button>
-      </div>
-
-      <div class="now-card">
-        <div class="now-icon">🚕</div>
-        <h3>Directions</h3>
-        <div class="now-value">Get Here</div>
-        <p>Open directions to historic Ybor City.</p>
-        <button class="small-btn" onclick="directionsToYbor()">
-          Directions
-        </button>
-      </div>
-
-    </div>
-
-  </div>
-
+</div>
 </section>
 
-<!-- YBOR TONIGHT -->
+<section class="section neon-section" id="tonight">
+<div class="wrap">
 
-<section class="section alt" id="tonight">
+<div class="section-head">
+<div class="kicker">When the sun goes down</div>
+<h2 class="neon-title">YBOR AFTER DARK</h2>
+<div class="line"></div>
+<p>Discover music, dancing, entertainment and the electric atmosphere of Ybor City.</p>
+</div>
 
-  <div class="wrap">
+<div class="grid four">
 
-    <div class="section-head">
-      <div class="kicker">Going Out?</div>
-      <h2>Ybor Tonight</h2>
-      <div class="line"></div>
-      <p>
-        One simple starting point for planning an evening in Ybor City.
-      </p>
-    </div>
+<button class="category" data-category="Nightlife">
+<img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=900&q=85" alt="Colorful nightclub atmosphere" loading="lazy">
+<div class="category-overlay">
+<div class="tag">After Dark</div>
+<h3>Nightclubs</h3>
+<p>Dancing, DJs and nightlife.</p>
+</div>
+</button>
 
-    <div class="tonight">
+<button class="category" data-category="Live Music">
+<img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=85" alt="Concert crowd and stage lighting" loading="lazy">
+<div class="category-overlay">
+<div class="tag">Turn it up</div>
+<h3>Live Music</h3>
+<p>Concerts, bands and performances.</p>
+</div>
+</button>
 
-      <h3 style="font-size:25px;">
-        🔥 What Do You Want To Do Tonight?
-      </h3>
+<button class="category" data-category="Bars & Lounges">
+<img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=85" alt="Atmospheric lounge interior" loading="lazy">
+<div class="category-overlay">
+<div class="tag">Meet and relax</div>
+<h3>Bars & Lounges</h3>
+<p>Discover Ybor's social scene.</p>
+</div>
+</button>
 
-      <p style="color:var(--muted);font-size:11px;margin-top:5px;">
-        Choose an activity and we'll take you to current nearby results.
-      </p>
+<button class="category" data-category="Entertainment">
+<img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=85" alt="Live entertainment stage" loading="lazy">
+<div class="category-overlay">
+<div class="tag">Something different</div>
+<h3>Entertainment</h3>
+<p>Comedy, theater and unique experiences.</p>
+</div>
+</button>
 
-      <div class="tonight-grid">
+</div>
 
-        <button class="tonight-btn" onclick="mapSearch('restaurants Ybor City Tampa')">
-          🍽️ EAT
-        </button>
+<div class="panel" style="margin-top:25px">
 
-        <button class="tonight-btn" onclick="mapSearch('bars Ybor City Tampa')">
-          🍺 DRINK
-        </button>
+<h3>🔥 What's Happening Tonight?</h3>
+<p class="muted">Explore current event listings and confirm times directly with organizers.</p>
 
-        <button class="tonight-btn" onclick="mapSearch('live music Ybor City Tampa')">
-          🎵 LIVE MUSIC
-        </button>
+<div class="actions" id="nightSearch"></div>
 
-        <button class="tonight-btn" onclick="mapSearch('nightclubs Ybor City Tampa')">
-          💃 DANCE
-        </button>
+</div>
 
-        <button class="tonight-btn" onclick="openYborEvents()">
-          🎟️ EVENTS
-        </button>
-
-        <button class="tonight-btn" onclick="mapSearch('late night food Ybor City Tampa')">
-          🌙 LATE NIGHT
-        </button>
-
-        <button class="tonight-btn" onclick="openParking()">
-          🅿️ PARKING
-        </button>
-
-        <button class="tonight-btn" onclick="directionsToYbor()">
-          🚕 GET THERE
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
-
+</div>
 </section>
-
-<!-- EXPLORE -->
 
 <section class="section" id="explore">
+<div class="wrap">
 
-  <div class="wrap">
+<div class="section-head">
+<div class="kicker">Day and night</div>
+<h2>Explore Everything Ybor</h2>
+<div class="line"></div>
+</div>
 
-    <div class="section-head">
-      <div class="kicker">Discover The District</div>
-      <h2>Explore Ybor</h2>
-      <div class="line"></div>
-      <p>
-        Ybor City isn't only nightlife. Explore food, history, shopping,
-        entertainment and things to do day and night.
-      </p>
-    </div>
+<div class="grid four">
 
-    <div class="category-grid">
+<button class="category" data-category="Restaurants">
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" alt="Restaurant dining room" loading="lazy">
+<div class="category-overlay"><h3>Restaurants</h3><p>Discover local flavors.</p></div>
+</button>
 
-      <div class="category" onclick="mapSearch('nightclubs Ybor City Tampa')">
-        <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=800&q=85" alt="Ybor nightlife" loading="lazy">
-        <div class="category-overlay">
-          <small>After Dark</small>
-          <h3>Nightlife</h3>
-          <p>Clubs, bars, lounges, dancing and late-night entertainment.</p>
-        </div>
-      </div>
+<button class="category" data-category="Coffee & Bakeries">
+<img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85" alt="Coffee shop" loading="lazy">
+<div class="category-overlay"><h3>Coffee & Cafés</h3><p>Start your Ybor morning.</p></div>
+</button>
 
-      <div class="category" onclick="mapSearch('restaurants Ybor City Tampa')">
-        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=85" alt="Ybor dining" loading="lazy">
-        <div class="category-overlay">
-          <small>Eat Ybor</small>
-          <h3>Restaurants</h3>
-          <p>Cuban, Spanish, cafés, brunch and local favorites.</p>
-        </div>
-      </div>
+<button class="category" data-category="Shopping">
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85" alt="Independent retail shop" loading="lazy">
+<div class="category-overlay"><h3>Shopping</h3><p>Vintage finds and local businesses.</p></div>
+</button>
 
-      <div class="category" onclick="mapSearch('live music Ybor City Tampa')">
-        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=85" alt="Live music" loading="lazy">
-        <div class="category-overlay">
-          <small>Entertainment</small>
-          <h3>Live Music</h3>
-          <p>Concerts, bands, performances and live entertainment.</p>
-        </div>
-      </div>
+<button class="category" data-category="Hotels">
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85" alt="Hotel exterior" loading="lazy">
+<div class="category-overlay"><h3>Stay in Ybor</h3><p>Hotels and accommodations.</p></div>
+</button>
 
-      <div class="category" onclick="openYborEvents()">
-        <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=800&q=85" alt="Ybor events" loading="lazy">
-        <div class="category-overlay">
-          <small>What's Happening</small>
-          <h3>Events</h3>
-          <p>Festivals, markets, entertainment and community events.</p>
-        </div>
-      </div>
+<button class="category" data-category="History">
+<img src="https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=900&q=85" alt="Historic architectural details" loading="lazy">
+<div class="category-overlay"><h3>History</h3><p>Explore a remarkable heritage.</p></div>
+</button>
 
-      <div class="category" onclick="mapSearch('things to do Ybor City Tampa')">
-        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=800&q=85" alt="Things to do" loading="lazy">
-        <div class="category-overlay">
-          <small>Explore</small>
-          <h3>Things To Do</h3>
-          <p>Attractions, entertainment, tours and experiences.</p>
-        </div>
-      </div>
+<button class="category" data-category="Art & Culture">
+<img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=85" alt="Art exhibition and creative event" loading="lazy">
+<div class="category-overlay"><h3>Art & Culture</h3><p>Creative experiences and galleries.</p></div>
+</button>
 
-      <div class="category" onclick="mapSearch('shopping Ybor City Tampa')">
-        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=85" alt="Shopping" loading="lazy">
-        <div class="category-overlay">
-          <small>Shop Local</small>
-          <h3>Shopping</h3>
-          <p>Local stores, specialty shops, cigars and unique finds.</p>
-        </div>
-      </div>
+<button class="category" data-category="Tattoo & Beauty">
+<img src="https://images.unsplash.com/photo-1590246814883-57c511e76911?auto=format&fit=crop&w=900&q=85" alt="Tattoo artwork" loading="lazy">
+<div class="category-overlay"><h3>Tattoo & Beauty</h3><p>Discover local artists and studios.</p></div>
+</button>
 
-      <div class="category" onclick="mapSearch('hotels near Ybor City Tampa')">
-        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=85" alt="Hotels" loading="lazy">
-        <div class="category-overlay">
-          <small>Stay Nearby</small>
-          <h3>Hotels</h3>
-          <p>Find accommodations in and around historic Ybor City.</p>
-        </div>
-      </div>
+<button class="category" data-category="Attractions">
+<img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=900&q=85" alt="Visitors exploring a destination" loading="lazy">
+<div class="category-overlay"><h3>Things To Do</h3><p>Make your visit memorable.</p></div>
+</button>
 
-      <div class="category" onclick="document.getElementById('history').scrollIntoView()">
-        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=85" alt="Historic district" loading="lazy">
-        <div class="category-overlay">
-          <small>Historic Ybor</small>
-          <h3>History</h3>
-          <p>Cigars, immigration, architecture and Ybor's remarkable story.</p>
-        </div>
-      </div>
+</div>
 
-    </div>
-
-  </div>
-
+</div>
 </section>
 
-<!-- FEATURED DESTINATIONS -->
+<section class="section alt" id="directory">
+<div class="wrap">
 
-<section class="section alt">
+<div class="section-head">
+<div class="kicker">Support local businesses</div>
+<h2>The Ybor City Directory</h2>
+<div class="line"></div>
+<p>Search our featured directory or discover additional businesses through public map results.</p>
+</div>
 
-  <div class="wrap">
+<form class="filter-panel" id="directoryForm">
 
-    <div class="section-head">
-      <div class="kicker">Local Favorites</div>
-      <h2>Featured Ybor Destinations</h2>
-      <div class="line"></div>
-      <p>
-        Search our featured starting points or open current map results
-        to discover more.
-      </p>
-    </div>
+<input id="directorySearch" aria-label="Search directory" placeholder="Business name, cuisine, activity...">
 
-    <div class="search-panel">
+<select id="directoryCategory" aria-label="Business category">
+<option value="All">All Categories</option>
+</select>
 
-      <input
-        type="text"
-        id="venue-search"
-        placeholder="Search name, food, nightlife, music...">
+<button class="btn" type="submit">Search</button>
+<button class="btn dark" type="button" id="resetDirectory">Reset</button>
 
-      <select id="venue-category">
-        <option value="all">All Categories</option>
-        <option value="nightlife">Nightlife</option>
-        <option value="restaurant">Restaurants</option>
-      </select>
+</form>
 
-      <button class="btn btn-gold" onclick="filterVenues()">
-        Search
-      </button>
+<div class="chips" id="directoryChips"></div>
 
-    </div>
+<div class="status" id="directoryStatus" role="status"></div>
 
-    <div class="venue-grid" id="venue-grid">
+<div class="grid" id="venueGrid"></div>
 
-      <article class="venue-card"
-        data-category="nightlife"
-        data-search="ritz ybor nightclub concerts live music edm entertainment">
+<div class="actions" style="justify-content:center;margin-top:25px">
+<button class="btn" id="showMore">Show More Businesses</button>
+<button class="btn dark" id="searchMore">Search More on Maps</button>
+<button class="btn outline" id="surpriseButton">🎲 Surprise Me</button>
+</div>
 
-        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=85" alt="Live entertainment" loading="lazy">
+<p class="small muted center" style="margin-top:18px">
+Directory entries are discovery leads, not guaranteed operating businesses. Verify hours, addresses and current details before visiting. Category photographs are illustrative unless specifically identified.
+</p>
 
-        <div class="venue-body">
-          <div class="venue-tag">Concerts & Entertainment</div>
-          <h3>The Ritz Ybor</h3>
-          <p>1503 E 7th Ave • Concert venue and nightlife destination.</p>
-
-          <div class="venue-actions">
-            <a class="small-btn" href="https://theritzybor.com/" target="_blank" rel="noopener noreferrer">
-              Official Site
-            </a>
-
-            <button class="small-btn" onclick="mapSearch('The Ritz Ybor Tampa')">
-              Map
-            </button>
-          </div>
-        </div>
-
-      </article>
-
-      <article class="venue-card"
-        data-category="nightlife"
-        data-search="club prana nightclub dance music ybor nightlife">
-
-        <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=700&q=85" alt="Nightclub" loading="lazy">
-
-        <div class="venue-body">
-          <div class="venue-tag">Nightlife</div>
-          <h3>Club Prana</h3>
-          <p>1619 E 7th Ave • Multi-level nightlife venue in Ybor City.</p>
-
-          <div class="venue-actions">
-            <a class="small-btn" href="https://clubprana.com/" target="_blank" rel="noopener noreferrer">
-              Official Site
-            </a>
-
-            <button class="small-btn" onclick="mapSearch('Club Prana Tampa')">
-              Map
-            </button>
-          </div>
-        </div>
-
-      </article>
-
-      <article class="venue-card"
-        data-category="restaurant"
-        data-search="columbia restaurant cuban spanish food historic restaurant">
-
-        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=85" alt="Restaurant dining" loading="lazy">
-
-        <div class="venue-body">
-          <div class="venue-tag">Historic Dining</div>
-          <h3>Columbia Restaurant</h3>
-          <p>2117 E 7th Ave • Historic Spanish and Cuban dining destination.</p>
-
-          <div class="venue-actions">
-            <a class="small-btn" href="https://www.columbiarestaurant.com/" target="_blank" rel="noopener noreferrer">
-              Official Site
-            </a>
-
-            <button class="small-btn" onclick="mapSearch('Columbia Restaurant Ybor City')">
-              Map
-            </button>
-          </div>
-        </div>
-
-      </article>
-
-      <article class="venue-card"
-        data-category="restaurant"
-        data-search="gaspars grotto restaurant bar cuban brunch ybor">
-
-        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=85" alt="Restaurant and bar" loading="lazy">
-
-        <div class="venue-body">
-          <div class="venue-tag">Restaurant & Bar</div>
-          <h3>Gaspar's Grotto</h3>
-          <p>1805 E 7th Ave • Ybor City restaurant and entertainment venue.</p>
-
-          <div class="venue-actions">
-            <a class="small-btn" href="https://gasparsgrotto.com/" target="_blank" rel="noopener noreferrer">
-              Official Site
-            </a>
-
-            <button class="small-btn" onclick="mapSearch('Gaspars Grotto Ybor City')">
-              Map
-            </button>
-          </div>
-        </div>
-
-      </article>
-
-      <article class="venue-card"
-        data-category="nightlife"
-        data-search="showbar ybor music entertainment dueling piano bar">
-
-        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=85" alt="Live music venue" loading="lazy">
-
-        <div class="venue-body">
-          <div class="venue-tag">Live Entertainment</div>
-          <h3>Showbar Ybor</h3>
-          <p>1613 E 7th Ave • Live entertainment in the heart of Ybor.</p>
-
-          <div class="venue-actions">
-            <a class="small-btn" href="https://showbarybor.com/" target="_blank" rel="noopener noreferrer">
-              Official Site
-            </a>
-
-            <button class="small-btn" onclick="mapSearch('Showbar Ybor Tampa')">
-              Map
-            </button>
-          </div>
-        </div>
-
-      </article>
-
-      <article class="venue-card"
-        data-category="nightlife"
-        data-search="tangra nightclub ybor nightlife dance bar">
-
-        <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=700&q=85" alt="Ybor nightlife venue" loading="lazy">
-
-        <div class="venue-body">
-          <div class="venue-tag">Nightlife</div>
-          <h3>Tangra</h3>
-          <p>1611 E 7th Ave • Nightlife destination along 7th Avenue.</p>
-
-          <div class="venue-actions">
-            <a class="small-btn" href="https://tangraybor.com/" target="_blank" rel="noopener noreferrer">
-              Official Site
-            </a>
-
-            <button class="small-btn" onclick="mapSearch('Tangra Ybor Tampa')">
-              Map
-            </button>
-          </div>
-        </div>
-
-      </article>
-
-      <div class="no-results" id="no-results">
-        No matching featured destinations found. Try another search or use the Ybor map to explore more.
-      </div>
-
-    </div>
-
-  </div>
-
+</div>
 </section>
 
-<!-- PLAN MY YBOR -->
+<section class="section" id="dining">
+<div class="wrap">
 
-<section class="section" id="planner">
+<div class="section-head">
+<div class="kicker">A taste of Tampa</div>
+<h2>Taste of Ybor</h2>
+<div class="line"></div>
+</div>
 
-  <div class="wrap">
+<div class="feature-banner">
 
-    <div class="section-head">
-      <div class="kicker">Interactive Planner</div>
-      <h2>Plan My Ybor Visit</h2>
-      <div class="line"></div>
-      <p>
-        Tell us when you're going and what sounds fun. We'll create
-        a simple Ybor itinerary idea.
-      </p>
-    </div>
+<img src="https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=1200&q=85" alt="Illustrative toasted sandwich">
 
-    <div class="planner">
+<div class="feature-content">
+<div class="tag">A Tampa tradition</div>
+<h3>The Cuban Sandwich Trail</h3>
+<p>Discover the flavors of Tampa's Cuban sandwich tradition and explore the restaurants, cafés and bakeries that celebrate Ybor's culinary heritage.</p>
+<div class="actions">
+<button class="btn" data-search="Cuban sandwich">Explore Cuban Food</button>
+<button class="btn dark" data-map="Cuban sandwiches Ybor City Tampa">Find More</button>
+</div>
+</div>
 
-      <div class="planner-controls">
+</div>
 
-        <div class="field">
-          <label>When Are You Going?</label>
-          <select id="plan-time">
-            <option value="day">Daytime</option>
-            <option value="evening">Evening</option>
-            <option value="night">Night Out</option>
-            <option value="weekend">Weekend</option>
-          </select>
-        </div>
+<div class="grid four" id="foodGrid" style="margin-top:22px"></div>
 
-        <div class="field">
-          <label>What Are You Interested In?</label>
-          <select id="plan-mood">
-            <option value="food">Food</option>
-            <option value="nightlife">Nightlife</option>
-            <option value="history">History</option>
-            <option value="music">Live Music</option>
-            <option value="relax">Relaxed Visit</option>
-            <option value="everything">A Little Of Everything</option>
-          </select>
-        </div>
-
-        <button class="btn btn-gold" onclick="generatePlan()">
-          Build My Ybor Plan
-        </button>
-
-        <p style="color:var(--muted);font-size:9px;margin-top:12px;">
-          Suggested itineraries are ideas only. Always verify current business hours,
-          admission, events and transportation information.
-        </p>
-
-      </div>
-
-      <div class="planner-result">
-
-        <div class="plan-title" id="plan-title">
-          Your Ybor Day
-        </div>
-
-        <div class="plan-list" id="plan-list">
-
-          <div class="plan-item">
-            <div class="plan-time">11:00 AM</div>
-            <div class="plan-text">Arrive in historic Ybor City and explore 7th Avenue.</div>
-          </div>
-
-          <div class="plan-item">
-            <div class="plan-time">12:30 PM</div>
-            <div class="plan-text">Enjoy lunch at a local restaurant or café.</div>
-          </div>
-
-          <div class="plan-item">
-            <div class="plan-time">2:00 PM</div>
-            <div class="plan-text">Explore Ybor's history, shops and historic district.</div>
-          </div>
-
-          <div class="plan-item">
-            <div class="plan-time">4:00 PM</div>
-            <div class="plan-text">Relax with coffee, dessert or an early drink before heading home.</div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
+</div>
 </section>
-
-<!-- EVENTS -->
 
 <section class="section alt" id="events">
+<div class="wrap">
 
-  <div class="wrap">
+<div class="section-head">
+<div class="kicker">Make memories</div>
+<h2>Ybor Events & Entertainment</h2>
+<div class="line"></div>
+<p>Discover upcoming concerts, festivals, community events and holiday celebrations.</p>
+</div>
 
-    <div class="section-head">
-      <div class="kicker">Current Information</div>
-      <h2>Ybor Events</h2>
-      <div class="line"></div>
-      <p>
-        Instead of displaying old hard-coded event dates, Ybore.com connects
-        you with current event information.
-      </p>
-    </div>
+<div class="panel">
 
-    <div class="events-box">
+<form id="eventForm" class="grid two">
 
-      <div class="event-main">
-        <div style="font-size:34px;">🎉</div>
-        <h3>What's Happening in Ybor?</h3>
-        <p>
-          Check the Ybor City Chamber of Commerce event calendar for current
-          festivals, markets, community events and entertainment.
-        </p>
+<div class="field">
+<label for="eventType">What interests you?</label>
+<select id="eventType">
+<option>All events</option>
+<option>Concerts and live music</option>
+<option>Nightlife</option>
+<option>Festivals</option>
+<option>Free events</option>
+<option>Family events</option>
+<option>Comedy shows</option>
+<option>Art exhibitions</option>
+<option>Holiday events</option>
+<option>Farmers markets</option>
+<option>Community events</option>
+<option>Sports events</option>
+</select>
+</div>
 
-        <button class="btn btn-red" onclick="openYborEvents()">
-          View Current Ybor Events
-        </button>
-      </div>
+<div class="field">
+<label for="eventWhen">When?</label>
+<select id="eventWhen">
+<option>Today</option>
+<option>Tonight</option>
+<option>Tomorrow</option>
+<option>This weekend</option>
+<option>Next weekend</option>
+<option>This month</option>
+<option>Upcoming</option>
+</select>
+</div>
 
-      <div class="event-side">
-        <div style="font-size:34px;">🎵</div>
-        <h3>Live Entertainment</h3>
-        <p>
-          Search current live music, concerts and entertainment around
-          Ybor City.
-        </p>
+<button class="btn red" type="submit">Find Current Events</button>
 
-        <button class="btn btn-gold" onclick="mapSearch('live music entertainment Ybor City Tampa')">
-          Find Live Entertainment
-        </button>
-      </div>
+</form>
 
-    </div>
+<p class="small muted">Search opens current external event results. Confirm dates and ticket availability with the organizer.</p>
 
-  </div>
+</div>
 
+<div class="grid" id="annualEvents" style="margin-top:22px"></div>
+
+<h3 style="margin-top:35px">Official and Local Event Resources</h3>
+<div class="grid four" id="eventSources"></div>
+
+</div>
 </section>
-
-<!-- HISTORY -->
 
 <section class="section" id="history">
+<div class="wrap">
 
-  <div class="wrap">
+<div class="section-head">
+<div class="kicker">More than nightlife</div>
+<h2>Discover Historic Ybor</h2>
+<div class="line"></div>
+<p>Explore the immigrant communities, cigar industry, architecture and traditions that shaped this historic district.</p>
+</div>
 
-    <div class="section-head">
-      <div class="kicker">More Than Nightlife</div>
-      <h2>Discover Historic Ybor</h2>
-      <div class="line"></div>
-      <p>
-        Explore the history, culture and character that make Ybor City
-        one of Tampa's most distinctive neighborhoods.
-      </p>
-    </div>
+<div class="grid two">
 
-    <div class="history-grid">
+<div class="panel">
+<h3 class="gold">Ybor Through the Years</h3>
+<div class="timeline" id="historyTimeline"></div>
+</div>
 
-      <article class="history-card">
-        <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=700&q=85" alt="Historic district walking" loading="lazy">
-        <div class="history-body">
-          <h3>Historic 7th Avenue</h3>
-          <p>Explore the architecture, businesses and atmosphere of Ybor City's famous main corridor.</p>
-          <button class="small-btn" onclick="mapSearch('7th Avenue Ybor City Tampa')">
-            Explore Map
-          </button>
-        </div>
-      </article>
+<div class="panel">
+<div class="icon">🏛️</div>
+<h3>Today's Ybor History Fact</h3>
+<p id="historyFact"></p>
+<button class="btn outline" id="nextFact">Another History Fact</button>
+<hr style="border:0;border-top:1px solid var(--border);margin:25px 0">
+<h3>Explore Ybor's Heritage</h3>
+<div class="actions">
+<a class="btn dark" href="https://www.floridastateparks.org/parks-and-trails/ybor-city-museum-state-park" target="_blank" rel="noopener">Museum State Park</a>
+<a class="btn dark" href="https://www.nps.gov/" target="_blank" rel="noopener">National Park Service</a>
+<a class="btn dark" href="https://www.ybormuseum.org/" target="_blank" rel="noopener">Museum Society</a>
+</div>
+</div>
 
-      <article class="history-card">
-        <img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?auto=format&fit=crop&w=700&q=85" alt="Cigar" loading="lazy">
-        <div class="history-body">
-          <h3>Cigar Heritage</h3>
-          <p>Discover the cigar-making heritage that played a central role in Ybor City's development.</p>
-          <button class="small-btn" onclick="webSearch('Ybor City cigar history Tampa')">
-            Learn More
-          </button>
-        </div>
-      </article>
+</div>
 
-      <article class="history-card">
-        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=700&q=85" alt="Historic architecture" loading="lazy">
-        <div class="history-body">
-          <h3>Ybor City Museum</h3>
-          <p>Learn more about Ybor's immigrants, cigar industry and historic community.</p>
-          <a class="small-btn" href="https://www.ybormuseum.org/" target="_blank" rel="noopener noreferrer">
-            Official Museum Site
-          </a>
-        </div>
-      </article>
+<div class="grid" id="historicPlaces" style="margin-top:22px"></div>
 
-      <article class="history-card">
-        <img src="https://images.unsplash.com/photo-1516939884455-1445c8652f83?auto=format&fit=crop&w=700&q=85" alt="Streetcar" loading="lazy">
-        <div class="history-body">
-          <h3>Streetcar Experience</h3>
-          <p>Use Tampa's TECO Line Streetcar to explore Ybor and nearby downtown destinations.</p>
-          <button class="small-btn" onclick="openStreetcar()">
-            Streetcar Info
-          </button>
-        </div>
-      </article>
-
-    </div>
-
-  </div>
-
+</div>
 </section>
 
-<!-- GETTING AROUND -->
+<section class="section alt" id="free">
+<div class="wrap">
 
-<section class="section alt" id="getting-around">
+<div class="section-head">
+<div class="kicker">Explore without spending a fortune</div>
+<h2>Free Ybor</h2>
+<div class="line"></div>
+<p>Discover activities and experiences that may be enjoyed without an admission charge.</p>
+</div>
 
-  <div class="wrap">
+<div class="grid four" id="freeGrid"></div>
 
-    <div class="section-head">
-      <div class="kicker">Plan Before You Go</div>
-      <h2>Getting Around Ybor</h2>
-      <div class="line"></div>
-    </div>
+<p class="small muted center" style="margin-top:20px">Transportation fares, special-event admission and parking charges may change. Confirm current conditions.</p>
 
-    <div class="transport-grid">
-
-      <div class="transport">
-        <div class="transport-icon">🅿️</div>
-        <h3>Parking</h3>
-        <p>Search for parking lots, garages and public parking near Ybor City.</p>
-        <button class="small-btn" onclick="openParking()">
-          Find Parking
-        </button>
-      </div>
-
-      <div class="transport">
-        <div class="transport-icon">🚋</div>
-        <h3>Streetcar</h3>
-        <p>Check official TECO Line Streetcar schedules, stops and service information.</p>
-        <button class="small-btn" onclick="openStreetcar()">
-          Streetcar Info
-        </button>
-      </div>
-
-      <div class="transport">
-        <div class="transport-icon">🚗</div>
-        <h3>Traffic</h3>
-        <p>Check current traffic conditions around Ybor City and Tampa.</p>
-        <button class="small-btn" onclick="openTraffic()">
-          Traffic Map
-        </button>
-      </div>
-
-      <div class="transport">
-        <div class="transport-icon">🧭</div>
-        <h3>Directions</h3>
-        <p>Open directions to Ybor City from your current starting point.</p>
-        <button class="small-btn" onclick="directionsToYbor()">
-          Get Directions
-        </button>
-      </div>
-
-    </div>
-
-  </div>
-
+</div>
 </section>
 
-<!-- MAP -->
+<section class="section" id="mapSection">
+<div class="wrap">
 
-<section class="section" id="map">
+<div class="section-head">
+<div class="kicker">Find your way</div>
+<h2>Interactive Ybor City Map</h2>
+<div class="line"></div>
+<p>Explore featured landmarks or load additional nearby businesses from OpenStreetMap.</p>
+</div>
 
-  <div class="wrap">
+<div class="panel">
 
-    <div class="section-head">
-      <div class="kicker">Explore The Neighborhood</div>
-      <h2>Ybor Map</h2>
-      <div class="line"></div>
-    </div>
+<div class="filter-panel" style="padding:0;border:0">
 
-    <div class="map-box">
+<select id="mapCategory" aria-label="Map category">
+<option value="featured">Featured landmarks</option>
+<option value="restaurant">Restaurants</option>
+<option value="cafe">Coffee shops</option>
+<option value="bar">Bars and pubs</option>
+<option value="nightclub">Nightclubs</option>
+<option value="hotel">Hotels</option>
+<option value="shop">Shopping</option>
+<option value="parking">Parking</option>
+<option value="attraction">Attractions</option>
+</select>
 
-      <div class="map-icon">📍</div>
+<button class="btn" id="loadMap">Load Places</button>
+<button class="btn dark" id="locateMe">📍 My Location</button>
+<button class="btn outline" id="resetMap">Reset Map</button>
 
-      <h3>What Are You Looking For?</h3>
+</div>
 
-      <p>
-        Open live map results for restaurants, nightlife, attractions,
-        hotels, parking and more around Ybor City.
-      </p>
+<div class="status" id="mapStatus" role="status">Featured landmark locations are approximate.</div>
 
-      <div class="map-buttons">
+<div id="map" aria-label="Interactive map of Ybor City"></div>
 
-        <button class="btn btn-gold" onclick="mapSearch('restaurants Ybor City Tampa')">
-          Restaurants
-        </button>
+<div class="actions" style="margin-top:16px">
+<button class="btn dark" data-map="Ybor City Tampa Florida">Open Google Maps</button>
+<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Ybor+City+Tampa+Florida" target="_blank" rel="noopener">Directions to Ybor</a>
+</div>
 
-        <button class="btn btn-dark" onclick="mapSearch('nightlife Ybor City Tampa')">
-          Nightlife
-        </button>
+</div>
 
-        <button class="btn btn-dark" onclick="mapSearch('attractions Ybor City Tampa')">
-          Attractions
-        </button>
-
-        <button class="btn btn-dark" onclick="mapSearch('hotels Ybor City Tampa')">
-          Hotels
-        </button>
-
-        <button class="btn btn-dark" onclick="openParking()">
-          Parking
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
-
+</div>
 </section>
 
-<!-- VIP & RESERVATIONS -->
+<section class="section alt" id="transport">
+<div class="wrap">
 
-<section class="section alt">
+<div class="section-head">
+<div class="kicker">Arrive and explore</div>
+<h2>Getting Around Ybor</h2>
+<div class="line"></div>
+</div>
 
-  <div class="wrap">
+<div class="grid four" id="transportGrid"></div>
 
-    <div class="section-head">
-      <div class="kicker">Book Direct</div>
-      <h2>VIP, Tickets & Reservations</h2>
-      <div class="line"></div>
-      <p>
-        Ybore.com does not sell admission or promise VIP access.
-        For current pricing, tickets, reservations and policies,
-        always book directly with the venue.
-      </p>
-    </div>
-
-    <div class="now-grid">
-
-      <div class="now-card">
-        <div class="now-icon">🎟️</div>
-        <h3>The Ritz Ybor</h3>
-        <div class="now-value">Tickets & Events</div>
-        <p>Check current concerts, events and ticket information.</p>
-        <a class="small-btn" href="https://theritzybor.com/" target="_blank" rel="noopener noreferrer">
-          Official Site
-        </a>
-      </div>
-
-      <div class="now-card">
-        <div class="now-icon">💃</div>
-        <h3>Club Prana</h3>
-        <div class="now-value">Nightlife</div>
-        <p>Check current admission, events and venue information directly.</p>
-        <a class="small-btn" href="https://clubprana.com/" target="_blank" rel="noopener noreferrer">
-          Official Site
-        </a>
-      </div>
-
-      <div class="now-card">
-        <div class="now-icon">🍽️</div>
-        <h3>Columbia Restaurant</h3>
-        <div class="now-value">Dining</div>
-        <p>Check current menus, hours and reservation information.</p>
-        <a class="small-btn" href="https://www.columbiarestaurant.com/" target="_blank" rel="noopener noreferrer">
-          Official Site
-        </a>
-      </div>
-
-      <div class="now-card">
-        <div class="now-icon">🏴‍☠️</div>
-        <h3>Gaspar's Grotto</h3>
-        <div class="now-value">Food & Entertainment</div>
-        <p>Check current hours, entertainment and venue information.</p>
-        <a class="small-btn" href="https://gasparsgrotto.com/" target="_blank" rel="noopener noreferrer">
-          Official Site
-        </a>
-      </div>
-
-    </div>
-
-  </div>
-
+</div>
 </section>
 
-<!-- DISCLAIMER -->
+<section class="section" id="news">
+<div class="wrap">
 
-<section class="section">
+<div class="section-head">
+<div class="kicker">Stay connected</div>
+<h2>Ybor City Newsroom</h2>
+<div class="line"></div>
+<p>Discover current local headlines and Tampa-area news.</p>
+</div>
 
-  <div class="wrap">
+<div class="panel">
 
-    <div class="disclaimer">
+<div class="chips" id="newsCategories"></div>
 
-      <strong>⚠️ Independent Guide & Visitor Information</strong><br><br>
+<div class="actions">
+<button class="btn" id="refreshNews">Refresh Headlines</button>
+<a class="btn dark" id="externalNews" href="https://news.google.com/search?q=Ybor%20City%20Tampa" target="_blank" rel="noopener">More Headlines</a>
+</div>
 
-      Ybore.com is an independent informational website and digital guide.
-      Ybore.com is not affiliated with, sponsored by, endorsed by, or officially
-      associated with the City of Tampa, Ybor City Chamber of Commerce,
-      transportation agencies, venues, restaurants, hotels, event organizers
-      or businesses referenced on this website unless expressly stated.
-      Business names and trademarks belong to their respective owners.
+<div class="status" id="newsStatus" role="status">Loading headlines...</div>
 
-      <br><br>
+<div id="newsList"></div>
 
-      Hours, events, prices, admission requirements, age restrictions,
-      reservations, parking rules, streetcar service, transportation,
-      weather, traffic and other information may change without notice.
-      Visitors should verify important information directly with the appropriate
-      business, venue, government agency or official source before traveling
-      or making plans.
+</div>
 
-      <br><br>
+<h3 style="margin-top:35px">Local News Sources</h3>
+<div class="grid four" id="newsSources"></div>
 
-      Weather information is provided through a third-party weather service
-      and may contain delays or inaccuracies. Map, search and traffic results
-      are provided by third-party services. Ybore.com does not guarantee
-      availability, accuracy, admission, reservations, pricing or safety.
-      Visitors should use appropriate personal judgment and situational
-      awareness when visiting any destination.
-
-    </div>
-
-  </div>
-
+</div>
 </section>
 
-<!-- FOOTER -->
+<section class="section alt" id="planner">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Your adventure starts here</div>
+<h2>Plan My Ybor Visit</h2>
+<div class="line"></div>
+<p>Create a personalized suggested itinerary and save it on your device.</p>
+</div>
+
+<div class="grid two">
+
+<div class="panel">
+
+<div class="field">
+<label for="planDate">Visit date</label>
+<input type="date" id="planDate">
+</div>
+
+<div class="field">
+<label for="planTime">When are you visiting?</label>
+<select id="planTime">
+<option value="day">Daytime</option>
+<option value="evening">Evening</option>
+<option value="night">Night out</option>
+<option value="weekend">Weekend</option>
+</select>
+</div>
+
+<div class="field">
+<label for="planMood">Your interests</label>
+<select id="planMood">
+<option value="everything">A little of everything</option>
+<option value="food">Food and dining</option>
+<option value="history">History and culture</option>
+<option value="music">Music and entertainment</option>
+<option value="nightlife">Nightlife</option>
+<option value="free">Free activities</option>
+<option value="family">Family activities</option>
+</select>
+</div>
+
+<div class="field">
+<label for="planPeople">Number of visitors</label>
+<input type="number" id="planPeople" min="1" max="50" value="2">
+</div>
+
+<button class="btn" id="generatePlan">Build My Ybor Plan</button>
+
+</div>
+
+<div class="panel">
+
+<h3 class="gold" id="planTitle">Your Ybor Adventure</h3>
+
+<div id="planResult">
+<p class="muted">Choose your preferences to create an itinerary.</p>
+</div>
+
+<div class="actions" style="margin-top:15px">
+<button class="btn dark" id="savePlan">Save Plan</button>
+<button class="btn dark" id="sharePlan">Share Plan</button>
+<button class="btn outline" id="calendarPlan">Add to Calendar</button>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="section" id="walking">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Discover at your own pace</div>
+<h2>Historic Ybor Walking Tour</h2>
+<div class="line"></div>
+<p>A suggested self-guided route through the historic district.</p>
+</div>
+
+<div class="grid" id="walkingGrid"></div>
+
+<div class="center" style="margin-top:22px">
+<a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=Jose+Marti+Park+Tampa&destination=Columbia+Restaurant+Ybor+City&waypoints=Centro+Ybor%7CCentennial+Park+Tampa%7CYbor+City+Museum+State+Park&travelmode=walking" target="_blank" rel="noopener">Open Suggested Walking Route</a>
+</div>
+
+</div>
+</section>
+
+<section class="section alt" id="tools">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Interactive visitor tools</div>
+<h2>Make Ybor Yours</h2>
+<div class="line"></div>
+</div>
+
+<div class="grid two">
+
+<div class="panel">
+<h3>💵 Visit Budget Calculator</h3>
+<p class="muted">Enter your own estimated expenses.</p>
+
+<div class="field">
+<label for="budgetPeople">Number of people</label>
+<input type="number" id="budgetPeople" value="2" min="1" max="100">
+</div>
+
+<div class="field">
+<label for="budgetFood">Food per person ($)</label>
+<input type="number" id="budgetFood" value="30" min="0">
+</div>
+
+<div class="field">
+<label for="budgetFun">Entertainment per person ($)</label>
+<input type="number" id="budgetFun" value="25" min="0">
+</div>
+
+<div class="field">
+<label for="budgetTravel">Total transportation and parking ($)</label>
+<input type="number" id="budgetTravel" value="20" min="0">
+</div>
+
+<div class="field">
+<label for="budgetHotel">Total accommodations ($)</label>
+<input type="number" id="budgetHotel" value="0" min="0">
+</div>
+
+<div class="result-box">
+Estimated Group Total
+<strong id="budgetTotal">$130.00</strong>
+<span id="budgetPerPerson"></span>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>🧠 Ybor City Trivia</h3>
+<p class="muted">How well do you know historic Ybor?</p>
+
+<div class="tag" id="quizProgress"></div>
+<h3 id="quizQuestion"></h3>
+<div id="quizAnswers"></div>
+<p id="quizFeedback" role="status"></p>
+
+<div class="actions">
+<button class="btn" id="nextQuestion">Next Question</button>
+<button class="btn dark" id="restartQuiz">Restart</button>
+</div>
+
+<hr style="border:0;border-top:1px solid var(--border);margin:25px 0">
+
+<div class="result-box">
+Your Trivia Score
+<strong id="quizScore">0</strong>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="section" id="myYbor">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Your personal Ybor experience</div>
+<h2>My Ybor</h2>
+<div class="line"></div>
+<p>No registration required. Favorites and personal plans are saved locally in your browser.</p>
+</div>
+
+<div class="grid two">
+
+<div class="panel">
+<h3>❤️ My Favorite Places</h3>
+<div id="favoriteList"></div>
+</div>
+
+<div class="panel">
+<h3>📋 My Ybor Bucket List</h3>
+<div id="bucketList"></div>
+<div class="status" id="bucketProgress"></div>
+</div>
+
+<div class="panel">
+<h3>📅 My Saved Plans</h3>
+<div id="savedPlans"></div>
+</div>
+
+<div class="panel">
+<h3>🔒 Your Personal Data</h3>
+<p class="muted">Your favorites, plans and preferences remain in this browser unless you choose to share them.</p>
+<div class="actions">
+<button class="btn dark" id="exportData">Export My Data</button>
+<button class="btn outline" id="clearData">Clear My Saved Data</button>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="section alt" id="gallery">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Color, culture and character</div>
+<h2>Inspired by Ybor</h2>
+<div class="line"></div>
+<p>Illustrative photography celebrating the atmosphere, food, architecture and entertainment of an urban historic district.</p>
+</div>
+
+<div class="gallery" id="photoGallery"></div>
+
+<div class="panel" style="margin-top:25px">
+<h3>📷 Discover Authentic Ybor Photography</h3>
+<p class="muted">Explore actual photographs of Ybor City through public image collections. Individual image licenses vary.</p>
+<div class="actions">
+<a class="btn" href="https://commons.wikimedia.org/wiki/Category:Ybor_City" target="_blank" rel="noopener">Wikimedia Ybor Gallery</a>
+<button class="btn dark" data-web="Ybor City Tampa historic Seventh Avenue photography">More Ybor Photos</button>
+<button class="btn dark" data-web="Ybor City Tampa public live webcams">Find Public Webcams</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="stay">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Stay a little longer</div>
+<h2>Where to Stay</h2>
+<div class="line"></div>
+</div>
+
+<div class="feature-banner">
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85" alt="Illustrative hotel and pool">
+<div class="feature-content">
+<h3>Make It a Ybor Weekend</h3>
+<p>Discover boutique hotels, historic accommodations and nearby Tampa lodging.</p>
+<div class="actions">
+<button class="btn" data-category="Hotels">Explore Hotels</button>
+<button class="btn dark" data-map="Hotels near Ybor City Tampa">Hotel Map</button>
+</div>
+<p class="small muted" style="margin-top:15px">Check prices and availability directly with accommodation providers.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="section alt" id="safety">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Enjoy your visit responsibly</div>
+<h2>Visitor Information & Safety</h2>
+<div class="line"></div>
+</div>
+
+<div class="grid four">
+
+<div class="card card-body">
+<div class="icon">🚨</div>
+<h3>Emergency</h3>
+<p>For immediate police, fire or medical emergencies, call 911.</p>
+<a class="btn dark" href="tel:911">Call 911</a>
+</div>
+
+<div class="card card-body">
+<div class="icon">👮</div>
+<h3>Tampa Police</h3>
+<p>Official police information and public safety resources.</p>
+<a class="btn dark" href="https://www.tampa.gov/police" target="_blank" rel="noopener">Official Website</a>
+</div>
+
+<div class="card card-body">
+<div class="icon">⛈️</div>
+<h3>Weather Alerts</h3>
+<p>Check official forecasts and severe weather warnings.</p>
+<a class="btn dark" href="https://www.weather.gov/tbw/" target="_blank" rel="noopener">Weather Service</a>
+</div>
+
+<div class="card card-body">
+<div class="icon">🚕</div>
+<h3>Plan a Safe Ride</h3>
+<p>Arrange transportation before going out. Never drive impaired.</p>
+<button class="btn dark" data-map="Taxi transportation Ybor City Tampa">Find Transportation</button>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="section" id="business">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">Building the local community</div>
+<h2>Grow With Ybore.com</h2>
+<div class="line"></div>
+<p>Local businesses, event organizers, artists and community organizations are invited to connect with us.</p>
+</div>
+
+<div class="grid" id="contactGrid"></div>
+
+</div>
+</section>
+
+</main>
 
 <footer>
 
-  <div class="wrap">
+<div class="wrap">
 
-    <div class="footer-grid">
+<div class="footer-grid">
 
-      <div>
-        <div class="footer-brand">
-          Ybor<span>E</span>.com
-        </div>
+<div>
+<div class="logo-main">Ybor<span style="color:var(--gold)">E</span>.com</div>
+<p class="gold" style="margin-top:15px">Historic Streets. Electric Nights.</p>
+<p class="muted">Everything Ybor. All in One Place.</p>
+<p class="small muted">Independent digital guide to Ybor City, Tampa, Florida.</p>
+<a href="mailto:ALL4aim@hotmail.com">ALL4aim@hotmail.com</a>
+</div>
 
-        <p style="margin-top:7px;">
-          Everything Ybor. All in One Place.
-        </p>
+<div>
+<h4>Explore</h4>
+<a href="#tonight">Ybor After Dark</a>
+<a href="#directory">Business Directory</a>
+<a href="#dining">Restaurants</a>
+<a href="#events">Events</a>
+<a href="#history">History</a>
+<a href="#free">Free Ybor</a>
+</div>
 
-        <p style="color:var(--gold);font-weight:800;margin-top:8px;">
-          NIGHTLIFE • FOOD • EVENTS • HISTORY • GETTING AROUND
-        </p>
-      </div>
+<div>
+<h4>Visitor Tools</h4>
+<a href="#now">Weather</a>
+<a href="#mapSection">Interactive Map</a>
+<a href="#transport">Transportation</a>
+<a href="#planner">Visit Planner</a>
+<a href="#myYbor">My Ybor</a>
+<a href="#tools">Trivia & Budget</a>
+</div>
 
-      <div>
-        <h4>Explore</h4>
-        <a href="#now">Ybor Now</a>
-        <a href="#tonight">Ybor Tonight</a>
-        <a href="#explore">Explore Ybor</a>
-        <a href="#planner">Plan My Visit</a>
-      </div>
+<div>
+<h4>Information</h4>
+<a href="#news">Local News</a>
+<a href="#business">Business Listings</a>
+<a href="#safety">Visitor Safety</a>
+<a href="#gallery">Photography</a>
+<a href="#" data-legal="privacy">Privacy Policy</a>
+<a href="#" data-legal="terms">Terms of Use</a>
+<a href="#" data-legal="accessibility">Accessibility</a>
+</div>
 
-      <div>
-        <h4>Visitor Tools</h4>
-        <a href="#events">Events</a>
-        <a href="#history">History</a>
-        <a href="#getting-around">Parking & Streetcar</a>
-        <a href="#map">Ybor Map</a>
-      </div>
+</div>
 
-    </div>
+<div class="legal">
 
-    <div class="footer-legal">
-      Ybore.com provides general information and links for visitor convenience.
-      External websites and services are operated independently. Listings and
-      links do not constitute endorsement. Always verify current information
-      directly with the applicable business or official organization.
-    </div>
+<strong>Independent Website Disclaimer</strong>
 
-    <div class="copyright">
+<p>Ybore.com is an independent informational and discovery platform. It is not affiliated with or endorsed by the City of Tampa, Ybor City Chamber of Commerce, tourism agencies, businesses or event organizers unless expressly stated.</p>
 
-      <div>
-        © <span id="year"></span> Ybore.com • All Rights Reserved
-      </div>
+<p>Business information, events, weather, transportation, prices and opening hours may change. Verify information directly with the appropriate provider. Listings do not constitute endorsements. All third-party trademarks belong to their respective owners.</p>
 
-      <div>
-        Independent Digital Guide to Historic Ybor City • Tampa, Florida
-      </div>
+<p>Illustrative photographs are supplied through external image services. They do not necessarily depict the named business or Ybor City itself. Maps use OpenStreetMap contributors and third-party services. External services may be unavailable or subject to their own terms.</p>
 
-    </div>
+</div>
 
-  </div>
+<p class="small muted center" style="margin-top:25px">
+© <span id="year"></span> Ybore.com. All rights reserved.
+</p>
+
+</div>
 
 </footer>
 
+<dialog id="infoDialog">
+<div class="dialog-top">
+<h2 id="dialogTitle" style="font-size:26px;margin:0"></h2>
+<button class="btn dark" id="closeDialog">Close</button>
+</div>
+<div id="dialogContent"></div>
+</dialog>
+
+<div class="toast hidden" id="toast" role="status"></div>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 <script>
+
 "use strict";
 
-/* COPYRIGHT */
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-/* SAFE OPEN */
-
-function openSite(url){
-
-  const win = window.open(url,"_blank");
-
-  if(win){
-    win.opener = null;
-  }
-
-}
-
-/* YBOR LOCAL TIME */
-
-function updateYborTime(){
-
-  const now = new Date();
-
-  try{
-
-    const time =
-      new Intl.DateTimeFormat(
-        "en-US",
-        {
-          timeZone:"America/New_York",
-          hour:"numeric",
-          minute:"2-digit",
-          second:"2-digit"
-        }
-      ).format(now);
-
-    const date =
-      new Intl.DateTimeFormat(
-        "en-US",
-        {
-          timeZone:"America/New_York",
-          weekday:"short",
-          month:"short",
-          day:"numeric"
-        }
-      ).format(now);
-
-    document.getElementById("ybor-time").textContent =
-      "Tampa Time: " + time;
-
-    document.getElementById("big-time").textContent =
-      time;
-
-    document.getElementById("ybor-date").textContent =
-      date;
-
-  }catch(error){
-
-    document.getElementById("ybor-time").textContent =
-      "Ybor City • Tampa";
-
-  }
-
-}
-
-updateYborTime();
-
-setInterval(
-  updateYborTime,
-  1000
-);
-
-/* LIVE WEATHER - OPEN METEO */
-
-async function fetchYborWeather(){
-
-  const small =
-    document.getElementById("live-weather");
-
-  const big =
-    document.getElementById("big-weather");
-
-  try{
-
-    const url =
-      "https://api.open-meteo.com/v1/forecast" +
-      "?latitude=27.9601" +
-      "&longitude=-82.4371" +
-      "&current=temperature_2m,apparent_temperature,weather_code" +
-      "&temperature_unit=fahrenheit" +
-      "&timezone=America%2FNew_York";
-
-    const response =
-      await fetch(url);
-
-    if(!response.ok){
-      throw new Error("Weather unavailable");
-    }
-
-    const data =
-      await response.json();
-
-    const temp =
-      Math.round(data.current.temperature_2m);
-
-    const feels =
-      Math.round(data.current.apparent_temperature);
-
-    const description =
-      weatherDescription(
-        data.current.weather_code
-      );
-
-    small.textContent =
-      "Ybor Weather: " +
-      temp +
-      "°F • " +
-      description;
-
-    big.textContent =
-      temp +
-      "°F • " +
-      description;
-
-    big.title =
-      "Feels like " +
-      feels +
-      "°F";
-
-  }catch(error){
-
-    small.textContent =
-      "Ybor City • Tampa, FL";
-
-    big.textContent =
-      "Check Forecast";
-
-  }
-
-}
-
-function weatherDescription(code){
-
-  const descriptions = {
-    0:"Clear",
-    1:"Mostly Clear",
-    2:"Partly Cloudy",
-    3:"Cloudy",
-    45:"Fog",
-    48:"Fog",
-    51:"Light Drizzle",
-    53:"Drizzle",
-    55:"Heavy Drizzle",
-    61:"Light Rain",
-    63:"Rain",
-    65:"Heavy Rain",
-    71:"Light Snow",
-    73:"Snow",
-    75:"Heavy Snow",
-    80:"Rain Showers",
-    81:"Rain Showers",
-    82:"Heavy Showers",
-    95:"Thunderstorms",
-    96:"Thunderstorms",
-    99:"Thunderstorms"
-  };
-
-  return descriptions[code] || "Current Conditions";
-
-}
-
-fetchYborWeather();
-
-setInterval(
-  fetchYborWeather,
-  900000
-);
-
-/* EXTERNAL RESOURCES */
-
-function openWeather(){
-
-  openSite(
-    "https://forecast.weather.gov/MapClick.php?lat=27.9601&lon=-82.4371"
-  );
-
-}
-
-function openYborEvents(){
-
-  openSite(
-    "https://members.ybor.org/events"
-  );
-
-}
-
-function openStreetcar(){
-
-  openSite(
-    "https://www.tecolinestreetcar.org/"
-  );
-
-}
-
-function openTraffic(){
-
-  openSite(
-    "https://www.google.com/maps/@27.9601,-82.4371,14z/data=!5m1!1e1"
-  );
-
-}
-
-function openParking(){
-
-  mapSearch(
-    "parking near Ybor City Tampa Florida"
-  );
-
-}
-
-function openYborMap(){
-
-  mapSearch(
-    "Ybor City Tampa Florida"
-  );
-
-}
-
-function directionsToYbor(){
-
-  openSite(
-    "https://www.google.com/maps/dir/?api=1&destination=" +
-    encodeURIComponent(
-      "Ybor City Tampa Florida"
-    )
-  );
-
-}
-
-/* GOOGLE MAP SEARCH */
-
-function mapSearch(query){
-
-  openSite(
-    "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent(query)
-  );
-
-}
-
-/* WEB SEARCH */
-
-function webSearch(query){
-
-  openSite(
-    "https://www.google.com/search?q=" +
-    encodeURIComponent(query)
-  );
-
-}
-
-/* VENUE FILTER */
-
-function filterVenues(){
-
-  const query =
-    document
-      .getElementById("venue-search")
-      .value
-      .toLowerCase()
-      .trim();
-
-  const category =
-    document
-      .getElementById("venue-category")
-      .value;
-
-  const cards =
-    document.querySelectorAll(
-      "#venue-grid .venue-card"
-    );
-
-  let count = 0;
-
-  cards.forEach(function(card){
-
-    const search =
-      (
-        card.getAttribute("data-search") ||
-        ""
-      ).toLowerCase();
-
-    const cardCategory =
-      card.getAttribute("data-category") ||
-      "";
-
-    const matchesSearch =
-      query === "" ||
-      search.includes(query);
-
-    const matchesCategory =
-      category === "all" ||
-      category === cardCategory;
-
-    if(matchesSearch && matchesCategory){
-
-      card.style.display =
-        "flex";
-
-      count++;
-
-    }else{
-
-      card.style.display =
-        "none";
-
-    }
-
-  });
-
-  document.getElementById("no-results").style.display =
-    count === 0
-      ? "block"
-      : "none";
-
-}
-
-document
-  .getElementById("venue-search")
-  .addEventListener(
-    "input",
-    filterVenues
-  );
-
-document
-  .getElementById("venue-category")
-  .addEventListener(
-    "change",
-    filterVenues
-  );
-
-/* PLAN GENERATOR */
-
-const plans = {
-
-  day:{
-
-    food:{
-      title:"Ybor Food Day",
-      items:[
-        ["11:00 AM","Walk historic 7th Avenue and explore the district."],
-        ["12:00 PM","Enjoy lunch at a Ybor restaurant or café."],
-        ["2:00 PM","Browse local shops and specialty businesses."],
-        ["3:30 PM","Finish with coffee, dessert or another local stop."]
-      ]
-    },
-
-    nightlife:{
-      title:"Day Into Night",
-      items:[
-        ["2:00 PM","Explore historic Ybor City and 7th Avenue."],
-        ["4:00 PM","Stop for an early meal or drinks."],
-        ["6:00 PM","Check current entertainment and events."],
-        ["8:00 PM","Explore Ybor nightlife."]
-      ]
-    },
-
-    history:{
-      title:"Historic Ybor Day",
-      items:[
-        ["10:30 AM","Start with a walk through the historic district."],
-        ["11:30 AM","Explore Ybor's cigar and immigrant heritage."],
-        ["1:00 PM","Enjoy lunch along or near 7th Avenue."],
-        ["2:30 PM","Visit a museum, historic site or take the streetcar."]
-      ]
-    },
-
-    music:{
-      title:"Music & Ybor",
-      items:[
-        ["1:00 PM","Explore shops and restaurants."],
-        ["3:00 PM","Check current entertainment listings."],
-        ["5:30 PM","Dinner in Ybor City."],
-        ["7:30 PM","Find live music or a concert."]
-      ]
-    },
-
-    relax:{
-      title:"Relaxed Ybor Day",
-      items:[
-        ["11:00 AM","Take a relaxed walk around historic Ybor."],
-        ["12:30 PM","Lunch or brunch."],
-        ["2:00 PM","Browse shops and historic streets."],
-        ["3:30 PM","Coffee, dessert or an easy streetcar ride."]
-      ]
-    },
-
-    everything:{
-      title:"A Little Of Everything",
-      items:[
-        ["11:00 AM","Explore historic 7th Avenue."],
-        ["12:30 PM","Enjoy Ybor dining."],
-        ["2:00 PM","Discover history and local shops."],
-        ["4:00 PM","Check events or live entertainment before leaving."]
-      ]
-    }
-
-  },
-
-  evening:{
-
-    food:{
-      title:"Ybor Dinner Evening",
-      items:[
-        ["5:00 PM","Arrive and walk 7th Avenue."],
-        ["6:00 PM","Dinner at a Ybor restaurant."],
-        ["7:30 PM","Dessert, coffee or drinks."],
-        ["8:30 PM","Check live music or evening entertainment."]
-      ]
-    },
-
-    nightlife:{
-      title:"Ybor Evening Out",
-      items:[
-        ["5:30 PM","Arrive and find parking."],
-        ["6:30 PM","Dinner in Ybor."],
-        ["8:00 PM","Start with drinks or live entertainment."],
-        ["10:00 PM","Explore Ybor nightlife."]
-      ]
-    },
-
-    history:{
-      title:"Historic Ybor Evening",
-      items:[
-        ["4:30 PM","Explore historic streets and architecture."],
-        ["6:00 PM","Enjoy dinner."],
-        ["7:30 PM","Take an evening walk along 7th Avenue."],
-        ["8:30 PM","Finish with entertainment or dessert."]
-      ]
-    },
-
-    music:{
-      title:"Live Music Evening",
-      items:[
-        ["5:30 PM","Dinner before the show."],
-        ["7:00 PM","Check current live music listings."],
-        ["8:00 PM","Enjoy live entertainment."],
-        ["10:00 PM","Explore another Ybor venue."]
-      ]
-    },
-
-    relax:{
-      title:"Easy Ybor Evening",
-      items:[
-        ["5:00 PM","Take a relaxed walk through Ybor."],
-        ["6:00 PM","Enjoy dinner."],
-        ["7:30 PM","Coffee, dessert or drinks."],
-        ["9:00 PM","Enjoy the evening atmosphere before heading home."]
-      ]
-    },
-
-    everything:{
-      title:"Classic Ybor Evening",
-      items:[
-        ["5:00 PM","Explore 7th Avenue."],
-        ["6:00 PM","Dinner."],
-        ["7:30 PM","Live music or entertainment."],
-        ["9:30 PM","Nightlife or a late-night stop."]
-      ]
-    }
-
-  },
-
-  night:{
-
-    food:{
-      title:"Ybor Food & Late Night",
-      items:[
-        ["7:00 PM","Start with dinner."],
-        ["8:30 PM","Explore bars or entertainment."],
-        ["10:30 PM","Check current nightlife."],
-        ["12:00 AM","Find a late-night food option."]
-      ]
-    },
-
-    nightlife:{
-      title:"Ybor Night Out",
-      items:[
-        ["7:00 PM","Dinner and start the evening."],
-        ["9:00 PM","Visit a bar, lounge or entertainment venue."],
-        ["11:00 PM","Explore Ybor nightclubs."],
-        ["Late","Find late-night food and arrange a safe ride home."]
-      ]
-    },
-
-    history:{
-      title:"Ybor After Dark",
-      items:[
-        ["6:00 PM","Walk historic 7th Avenue before dinner."],
-        ["7:00 PM","Enjoy dinner."],
-        ["8:30 PM","Experience Ybor's nighttime atmosphere."],
-        ["10:00 PM","Finish with entertainment or live music."]
-      ]
-    },
-
-    music:{
-      title:"Ybor Music Night",
-      items:[
-        ["6:30 PM","Dinner."],
-        ["8:00 PM","Find a current live music event."],
-        ["10:00 PM","Visit another entertainment venue."],
-        ["Late","Grab late-night food before heading home."]
-      ]
-    },
-
-    relax:{
-      title:"Relaxed Night In Ybor",
-      items:[
-        ["6:00 PM","Enjoy dinner."],
-        ["7:30 PM","Walk 7th Avenue."],
-        ["8:30 PM","Find a relaxed bar, café or live music venue."],
-        ["10:00 PM","Dessert or a final stop before heading home."]
-      ]
-    },
-
-    everything:{
-      title:"Full Ybor Night",
-      items:[
-        ["6:00 PM","Dinner."],
-        ["7:30 PM","Explore 7th Avenue."],
-        ["9:00 PM","Live entertainment."],
-        ["11:00 PM","Nightlife and a late-night stop."]
-      ]
-    }
-
-  },
-
-  weekend:{
-
-    food:{
-      title:"Ybor Food Weekend",
-      items:[
-        ["Morning","Start with brunch or coffee."],
-        ["Afternoon","Explore Ybor shops and historic streets."],
-        ["Evening","Enjoy dinner at a local restaurant."],
-        ["Night","Finish with dessert, drinks or entertainment."]
-      ]
-    },
-
-    nightlife:{
-      title:"Ybor Weekend Night",
-      items:[
-        ["Afternoon","Explore Ybor before the crowds arrive."],
-        ["6:00 PM","Dinner."],
-        ["8:00 PM","Check current weekend events."],
-        ["10:00 PM","Explore nightlife along 7th Avenue."]
-      ]
-    },
-
-    history:{
-      title:"Historic Ybor Weekend",
-      items:[
-        ["Morning","Explore the historic district."],
-        ["Noon","Lunch in Ybor City."],
-        ["Afternoon","Visit history attractions and local shops."],
-        ["Evening","Dinner and an evening walk."]
-      ]
-    },
-
-    music:{
-      title:"Ybor Music Weekend",
-      items:[
-        ["Afternoon","Explore shops and attractions."],
-        ["6:00 PM","Dinner."],
-        ["8:00 PM","Find live music or a concert."],
-        ["Late","Explore more Ybor entertainment."]
-      ]
-    },
-
-    relax:{
-      title:"Easy Ybor Weekend",
-      items:[
-        ["Morning","Coffee or brunch."],
-        ["Afternoon","Walk the historic district at your own pace."],
-        ["Late Afternoon","Ride the streetcar or explore shops."],
-        ["Evening","Enjoy dinner before heading home."]
-      ]
-    },
-
-    everything:{
-      title:"The Ybor Weekend",
-      items:[
-        ["Morning","Brunch and historic Ybor."],
-        ["Afternoon","Shopping, attractions and the streetcar."],
-        ["Evening","Dinner and live entertainment."],
-        ["Night","Experience Ybor nightlife."]
-      ]
-    }
-
-  }
-
+const $ = id => document.getElementById(id);
+
+const EMAIL = "ALL4aim@hotmail.com";
+
+const PREFIX = "ybore_v4_";
+
+const CENTER = [27.9601,-82.4371];
+
+const PHOTO = {
+night:"1566737236500-c8ac43014a67",
+music:"1501386761578-eac5c94b800a",
+bar:"1514933651103-005eec06c04b",
+food:"1517248135467-4c7edcad34c4",
+coffee:"1501339847302-ac426a4a7cbb",
+sandwich:"1553909489-cd47e0907980",
+shop:"1441986300917-64674bd600d8",
+hotel:"1566073771259-6a8506099945",
+history:"1486299267070-83823f5448dd",
+art:"1531058020387-3be344556be6",
+event:"1501281668745-f7f57925c3b4",
+tattoo:"1590246814883-57c511e76911",
+travel:"1527631746610-bca00a040d60",
+stage:"1516450360452-9312f5e86fc7",
+street:"1519608487953-e999c86e7455",
+pizza:"1574071318508-1cdbab80d002",
+park:"1519331379826-f10be5486c6f",
+cigar:"1528823872057-9c018a7a7553"
 };
 
-function generatePlan(){
+function photo(key,width=850){
+return "https://images.unsplash.com/photo-"+(PHOTO[key]||PHOTO.travel)+"?auto=format&fit=crop&w="+width+"&q=82";
+}
 
-  const time =
-    document.getElementById("plan-time").value;
+function esc(value){
+return String(value??"")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#39;");
+}
 
-  const mood =
-    document.getElementById("plan-mood").value;
+function safeURL(value){
+try{
+const u=new URL(value);
+return ["https:","http:"].includes(u.protocol)?u.href:"";
+}catch{return "";}
+}
 
-  const plan =
-    plans[time][mood];
+function load(key,fallback){
+try{
+const v=JSON.parse(localStorage.getItem(PREFIX+key));
+return v===null?fallback:v;
+}catch{return fallback;}
+}
 
-  document.getElementById("plan-title").textContent =
-    plan.title;
+function save(key,value){
+try{
+localStorage.setItem(PREFIX+key,JSON.stringify(value));
+return true;
+}catch{
+notify("Browser storage is unavailable.");
+return false;
+}
+}
 
-  const container =
-    document.getElementById("plan-list");
+function openSite(url){
+const safe=safeURL(url);
+if(safe)window.open(safe,"_blank","noopener,noreferrer");
+}
 
-  container.innerHTML = "";
+function mapURL(query){
+return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query);
+}
 
-  plan.items.forEach(function(item){
+function webURL(query){
+return "https://www.google.com/search?q="+encodeURIComponent(query);
+}
 
-    const row =
-      document.createElement("div");
+function directionsURL(query){
+return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(query);
+}
 
-    row.className =
-      "plan-item";
+function external(url,label,cls="btn dark small-btn"){
+const safe=safeURL(url);
+return safe?`<a class="${cls}" href="${esc(safe)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`:"";
+}
 
-    const timeDiv =
-      document.createElement("div");
+let toastTimer;
 
-    timeDiv.className =
-      "plan-time";
+function notify(message){
+$("toast").textContent=message;
+$("toast").classList.remove("hidden");
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3500);
+}
 
-    timeDiv.textContent =
-      item[0];
+function showDialog(title,html){
+$("dialogTitle").textContent=title;
+$("dialogContent").innerHTML=html;
+if(typeof $("infoDialog").showModal==="function"){
+$("infoDialog").showModal();
+}else{
+$("infoDialog").setAttribute("open","");
+}
+}
 
-    const textDiv =
-      document.createElement("div");
+$("closeDialog").onclick=()=>{
+if(typeof $("infoDialog").close==="function")$("infoDialog").close();
+else $("infoDialog").removeAttribute("open");
+};
 
-    textDiv.className =
-      "plan-text";
+async function fetchJSON(url,options={},timeout=15000){
+const controller=new AbortController();
+const timer=setTimeout(()=>controller.abort(),timeout);
+try{
+const response=await fetch(url,{...options,signal:controller.signal});
+if(!response.ok)throw new Error("Service unavailable");
+return await response.json();
+}finally{
+clearTimeout(timer);
+}
+}
 
-    textDiv.textContent =
-      item[1];
+function imageTag(key,alt){
+return `<img src="${photo(key)}" alt="${esc(alt)}" loading="lazy">`;
+}
 
-    row.appendChild(timeDiv);
-    row.appendChild(textDiv);
+document.addEventListener("error",event=>{
+const img=event.target;
+if(img.tagName==="IMG"&&!img.dataset.fallback){
+img.dataset.fallback="1";
+const svg='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><defs><linearGradient id="g"><stop stop-color="#301329"/><stop offset="1" stop-color="#101a2a"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><text x="400" y="220" text-anchor="middle" font-size="55" fill="#e8b65c" font-family="Arial">YborE.com</text><text x="400" y="265" text-anchor="middle" font-size="21" fill="white" font-family="Arial">Historic Streets. Electric Nights.</text></svg>';
+img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+},true);
 
-    container.appendChild(row);
+/* ACCESSIBILITY */
 
-  });
+let largeText=load("largeText",false);
+let contrast=load("contrast",false);
+
+function applyAccessibility(){
+document.body.classList.toggle("large-text",largeText);
+document.body.classList.toggle("high-contrast",contrast);
+$("textButton").setAttribute("aria-pressed",String(largeText));
+$("contrastButton").setAttribute("aria-pressed",String(contrast));
+}
+
+$("textButton").onclick=()=>{
+largeText=!largeText;
+save("largeText",largeText);
+applyAccessibility();
+};
+
+$("contrastButton").onclick=()=>{
+contrast=!contrast;
+save("contrast",contrast);
+applyAccessibility();
+};
+
+applyAccessibility();
+
+$("menuButton").onclick=()=>{
+const open=$("navigation").classList.toggle("open");
+$("menuButton").setAttribute("aria-expanded",String(open));
+};
+
+$("navigation").addEventListener("click",()=>{
+$("navigation").classList.remove("open");
+$("menuButton").setAttribute("aria-expanded","false");
+});
+
+$("backTop").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+
+$("year").textContent=new Date().getFullYear();
+
+/* TAMPA TIME */
+
+function updateClock(){
+const now=new Date();
+const time=new Intl.DateTimeFormat("en-US",{
+timeZone:"America/New_York",
+hour:"numeric",minute:"2-digit",second:"2-digit"
+}).format(now);
+
+const date=new Intl.DateTimeFormat("en-US",{
+timeZone:"America/New_York",
+weekday:"long",month:"long",day:"numeric",year:"numeric"
+}).format(now);
+
+$("clock").textContent="Tampa: "+time;
+$("bigClock").textContent=time;
+$("localDate").textContent=date;
+}
+
+updateClock();
+setInterval(updateClock,1000);
+
+/* WEATHER */
+
+function weatherInfo(code){
+if(code===0)return ["☀️","Clear"];
+if(code<=2)return ["🌤️","Partly cloudy"];
+if(code===3)return ["☁️","Cloudy"];
+if(code<=48)return ["🌫️","Fog"];
+if(code<=57)return ["🌦️","Drizzle"];
+if(code<=67)return ["🌧️","Rain"];
+if(code<=77)return ["❄️","Snow"];
+if(code<=82)return ["🌦️","Showers"];
+if(code<=86)return ["❄️","Snow showers"];
+return ["⛈️","Thunderstorms"];
+}
+
+function localClock(value){
+if(!value)return "--";
+const t=value.split("T")[1];
+if(!t)return "--";
+const [h,m]=t.split(":").map(Number);
+return (h%12||12)+":"+String(m).padStart(2,"0")+(h>=12?" PM":" AM");
+}
+
+async function loadWeather(){
+try{
+const url="https://api.open-meteo.com/v1/forecast?latitude=27.9601&longitude=-82.4371&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&forecast_days=7";
+
+const data=await fetchJSON(url);
+const c=data.current;
+const d=data.daily;
+const info=weatherInfo(c.weather_code);
+const temp=Math.round(c.temperature_2m);
+
+$("topWeather").textContent=info[0]+" "+temp+"°F "+info[1];
+$("bigWeather").textContent=temp+"°F";
+$("currentWeatherIcon").textContent=info[0];
+
+$("weatherDetails").textContent=info[1]+" • Feels like "+Math.round(c.apparent_temperature)+"°F • Humidity "+c.relative_humidity_2m+"% • Wind "+Math.round(c.wind_speed_10m)+" mph";
+
+$("sunset").textContent=localClock(d.sunset[0]);
+
+$("forecast").innerHTML=d.time.map((date,i)=>{
+const day=new Date(date+"T12:00:00");
+const w=weatherInfo(d.weather_code[i]);
+return `<div class="forecast-day">
+<strong>${day.toLocaleDateString("en-US",{weekday:"short"})}</strong>
+<div class="weather-icon">${w[0]}</div>
+<strong>${Math.round(d.temperature_2m_max[i])}°</strong>
+<span class="muted"> / ${Math.round(d.temperature_2m_min[i])}°</span>
+<div class="small muted">${d.precipitation_probability_max[i]??"--"}% rain</div>
+</div>`;
+}).join("");
+
+$("weatherStatus").textContent="Forecast: Open-Meteo • Retrieved "+new Date().toLocaleTimeString()+" • Temperatures in Fahrenheit.";
+
+}catch{
+$("topWeather").textContent="Weather unavailable";
+$("bigWeather").textContent="Unavailable";
+$("weatherStatus").innerHTML='Weather service temporarily unavailable. <a href="https://www.weather.gov/tbw/" target="_blank" rel="noopener">View official forecast</a>.';
+}
+}
+
+loadWeather();
+setInterval(loadWeather,900000);
+
+/* DIRECTORY DATA */
+
+const venues=[];
+
+function addVenues(category,image,entries){
+entries.forEach(entry=>{
+venues.push({
+id:venues.length+1,
+name:entry[0],
+address:entry[1]||"Ybor City / Tampa area",
+website:entry[2]||"",
+description:entry[3]||category+" discovery listing.",
+category,
+image
+});
+});
+}
+
+addVenues("Restaurants","food",[
+["Columbia Restaurant","2117 E 7th Avenue","https://www.columbiarestaurant.com/","Historic Spanish and Cuban dining, Cuban sandwich and traditional cuisine."],
+["Gaspar's Grotto","1805 E 7th Avenue","https://gasparsgrotto.com/","Restaurant, outdoor dining and entertainment."],
+["La Teresita","West Tampa area","https://www.lateresitarestaurant.com/","Cuban cuisine and traditional Tampa flavors."],
+["Acropolis Greek Taverna","1833 E 7th Avenue","https://www.acropolistaverna.com/","Greek and Mediterranean cuisine."],
+["Carmine's","1802 E 7th Avenue","","Italian and Cuban-inspired Tampa dining."],
+["The Bricks","1327 E 7th Avenue","","Creative food and neighborhood dining."],
+["Boneyard","1823 E 7th Avenue","","Casual neighborhood food and nightlife."],
+["New York New York Pizza","1512 E 7th Avenue","","Pizza and casual dining."],
+["Due Amici","1724 E 7th Avenue","","Pizza and Italian-inspired food."],
+["Tampa Bay Brewing Company","1600 E 8th Avenue","https://www.tbbc.beer/","Brewpub and restaurant."],
+["The Stone Soup Company","Ybor City","","Casual food and soup discovery."],
+["7th + Grove","1930 E 7th Avenue","","Southern-inspired dining and social atmosphere."],
+["Casa Santo Stefano","1607 N 22nd Street","https://www.casasantostefano.com/","Sicilian-inspired dining."],
+["Flor Fina","1412 E 7th Avenue","","Hotel dining and Latin-inspired cuisine."],
+["El Puerto Restaurant & Grill","1623 E 5th Avenue","","Latin American cuisine."],
+["La Segunda Central Bakery","2512 N 15th Street","https://www.lasegundabakery.com/","Cuban bread, Cuban sandwich and Tampa bakery heritage."],
+["The Blind Tiger Café","Ybor City","","Coffee and casual café dining."],
+["Brocato's Sandwich Shop","East Tampa area","","Cuban sandwiches and Tampa food traditions."],
+["West Tampa Sandwich Shop","West Tampa area","","Cuban sandwich discovery."],
+["The Attic Café","Downtown Tampa area","","Nearby café discovery."]
+]);
+
+addVenues("Nightlife","night",[
+["Club Prana","1619 E 7th Avenue","https://clubprana.com/","Nightclub and dancing."],
+["Tangra","1611 E 7th Avenue","https://tangraybor.com/","Nightlife and dance entertainment."],
+["The Castle","2004 N 16th Street","https://castleybor.com/","Alternative music and nightclub culture."],
+["The Ritz Ybor","1503 E 7th Avenue","https://theritzybor.com/","Concerts, DJs and nightlife."],
+["Showbar Ybor","1613 E 7th Avenue","https://showbarybor.com/","Live entertainment and nightlife."],
+["Club Skye","Ybor City","","Nightclub discovery listing."],
+["The Honey Pot","Ybor City","","Historical nightlife listing; verify current operation."],
+["Southern Nights Tampa","Ybor City","","LGBTQ+ nightlife discovery; verify current operation."]
+]);
+
+addVenues("Live Music","music",[
+["Crowbar","1812 N 17th Street","https://www.crowbarybor.com/","Live bands, concerts and performances."],
+["The Orpheum","Tampa area","https://www.theorpheum.com/","Concert venue; check current location."],
+["The Ritz Ybor","1503 E 7th Avenue","https://theritzybor.com/","Concert and electronic music events."],
+["New World Tampa","Tampa area","","Nearby live music discovery."],
+["Skipper's Smokehouse","North Tampa area","https://skipperssmokehouse.com/","Nearby live music and entertainment."],
+["Tampa Theatre","711 N Franklin Street","https://tampatheatre.org/","Historic theater and special performances."],
+["Straz Center","1010 N MacInnes Place","https://www.strazcenter.org/","Performing arts in nearby downtown Tampa."]
+]);
+
+addVenues("Bars & Lounges","bar",[
+["The Hub Bar","Downtown Tampa area","","Historic Tampa bar discovery."],
+["The Dirty Shame","1929 E 7th Avenue","","Neighborhood bar."],
+["The Reservoir Bar","Ybor City","","Neighborhood nightlife discovery."],
+["The Bad Monkey","1717 E 7th Avenue","","Sports bar and social venue."],
+["The James Joyce Irish Pub","Ybor City","","Irish pub discovery; verify current operation."],
+["The Bar at Hotel Haya","1412 E 7th Avenue","https://hotelhaya.com/","Hotel lounge."],
+["Gaspar's Grotto","1805 E 7th Avenue","https://gasparsgrotto.com/","Restaurant and social venue."],
+["Tampa Bay Brewing Company","1600 E 8th Avenue","https://www.tbbc.beer/","Local brewpub."]
+]);
+
+addVenues("Coffee & Bakeries","coffee",[
+["La Segunda Central Bakery","2512 N 15th Street","https://www.lasegundabakery.com/","Cuban bread, pastries and sandwiches."],
+["Blind Tiger Café","Ybor City","https://blindtigercafe.com/","Coffee and café discovery."],
+["Café Quiquiriqui","Hotel Haya, Ybor City","https://hotelhaya.com/","Coffee and café experience."],
+["Spaddy's Coffee","Tampa area","","Nearby independent coffee discovery."],
+["King State","Tampa Heights area","","Nearby coffee and dining discovery."]
+]);
+
+addVenues("Hotels","hotel",[
+["Hotel Haya","1412 E 7th Avenue","https://hotelhaya.com/","Boutique hotel in historic Ybor."],
+["Hampton Inn & Suites Tampa/Ybor City","1301 E 7th Avenue","https://www.hilton.com/","Ybor City accommodation."],
+["Hilton Garden Inn Tampa Ybor Historic District","1700 E 9th Avenue","https://www.hilton.com/","Hotel in the historic district."],
+["Hotel Flor Tampa Downtown","905 N Florida Avenue","https://www.hilton.com/","Nearby historic downtown accommodation."],
+["Tampa Marriott Water Street","505 Water Street","https://www.marriott.com/","Nearby waterfront accommodation."],
+["The Tampa EDITION","500 Channelside Drive","https://www.editionhotels.com/","Nearby luxury accommodation."],
+["JW Marriott Tampa Water Street","510 Water Street","https://www.marriott.com/","Nearby downtown hotel."]
+]);
+
+addVenues("History","history",[
+["Ybor City Museum State Park","1818 E 9th Avenue","https://www.floridastateparks.org/parks-and-trails/ybor-city-museum-state-park","Museum and immigrant history."],
+["José Martí Park","1303 E 8th Avenue","","Historic landmark honoring José Martí."],
+["The Cuban Club","2010 N Avenida Republica de Cuba","","Historic Cuban social club."],
+["Centro Asturiano de Tampa","1913 N Nebraska Avenue","https://www.centroasturianotampa.org/","Historic Spanish social club."],
+["Italian Club of Tampa","1731 E 7th Avenue","https://italian-club.org/","Historic Italian community landmark."],
+["J.C. Newman Cigar Company","2701 N 16th Street","https://www.jcnewman.com/","Historic cigar factory and heritage tours."],
+["Ybor City Historic District","East 7th Avenue","","Historic architecture and neighborhood heritage."],
+["Centro Español de Tampa","Ybor City","","Historic Spanish community heritage."],
+["Ybor City Museum Society","Ybor City","https://www.ybormuseum.org/","Historical preservation and educational resources."],
+["Tampa Bay History Center","801 Water Street","https://tampabayhistorycenter.org/","Nearby regional history museum."]
+]);
+
+addVenues("Shopping","shop",[
+["Centro Ybor","1600 E 8th Avenue","","Shopping and entertainment district."],
+["Ybor City Saturday Market","Centennial Park","https://ybormarket.com/","Local vendors, crafts and market discovery."],
+["Ybor City Cigar Shops","East 7th Avenue","","Discover local cigar heritage retailers."],
+["Vintage Shops of Ybor","Historic district","","Search for independent vintage stores."],
+["Ybor Specialty Boutiques","Historic district","","Explore local specialty retailers."],
+["Tampa Riverwalk Shops","Downtown Tampa","","Nearby shopping discovery."],
+["Hyde Park Village","1602 W Snow Avenue","https://hydeparkvillage.com/","Nearby shopping district."]
+]);
+
+addVenues("Art & Culture","art",[
+["Kress Contemporary","1624 E 7th Avenue","","Arts and creative-space discovery."],
+["HCC Ybor City Campus","Ybor City","https://www.hccfl.edu/","College arts and cultural programs."],
+["Tampa Museum of Art","120 W Gasparilla Plaza","https://tampamuseum.org/","Nearby art museum."],
+["Florida Museum of Photographic Arts","Ybor City","https://www.fmopa.org/","Photography exhibitions and education."],
+["Ybor Public Art","Historic district","","Discover murals and public art."],
+["The Cuban Club","2010 N Avenida Republica de Cuba","","Cultural and historical events."]
+]);
+
+addVenues("Entertainment","stage",[
+["Tampa Theatre","711 N Franklin Street","https://tampatheatre.org/","Historic cinema and special events."],
+["The Ritz Ybor","1503 E 7th Avenue","https://theritzybor.com/","Live entertainment."],
+["Showbar Ybor","1613 E 7th Avenue","https://showbarybor.com/","Music and entertainment."],
+["The Cuban Club","2010 N Avenida Republica de Cuba","","Historic event venue."],
+["The Florida Aquarium","701 Channelside Drive","https://www.flaquarium.org/","Nearby family attraction."],
+["Straz Center","1010 N MacInnes Place","https://www.strazcenter.org/","Theater and performing arts."],
+["Tampa Convention Center","333 S Franklin Street","https://www.tampa.gov/tcc","Conventions and public events."]
+]);
+
+addVenues("Attractions","travel",[
+["Centennial Park","1800 E 8th Avenue","","Historic neighborhood park."],
+["Historic Seventh Avenue","East 7th Avenue","","Ybor's famous historic commercial corridor."],
+["TECO Line Streetcar","Ybor City and Downtown","https://www.tecolinestreetcar.org/","Historic-style streetcar transportation."],
+["Ybor City Walking Tours","Historic district","","Discover local guided walking tours."],
+["Ybor City Ghost Tours","Historic district","","Discover available ghost tours."],
+["Tampa Riverwalk","Downtown Tampa","https://thetampariverwalk.com/","Nearby waterfront walking route."],
+["Sparkman Wharf","615 Channelside Drive","https://sparkmanwharf.com/","Nearby waterfront dining and entertainment."],
+["Water Works Park","1701 N Highland Avenue","","Nearby public park."],
+["Curtis Hixon Waterfront Park","600 N Ashley Drive","","Nearby downtown public park."]
+]);
+
+addVenues("Tattoo & Beauty","tattoo",[
+["Ybor City Tattoo Studios","Historic district","","Search local tattoo and piercing studios."],
+["Ybor City Barber Shops","Historic district","","Discover local barbers."],
+["Ybor City Hair Salons","Historic district","","Discover local salons."],
+["Ybor City Beauty Services","Historic district","","Search beauty and wellness businesses."]
+]);
+
+addVenues("Professional Services","shop",[
+["Ybor City Chamber of Commerce","Ybor City","https://ybor.org/","Local business and community resources."],
+["Ybor City Real Estate","Ybor City","","Search local real estate professionals."],
+["Ybor City Photographers","Ybor City","","Discover photography services."],
+["Ybor City Event Planners","Ybor City","","Discover event planning services."],
+["Ybor City Wedding Venues","Ybor City","","Search wedding and event venues."],
+["Ybor City Fitness Centers","Ybor City","","Discover local fitness services."]
+]);
+
+addVenues("Transportation","travel",[
+["TECO Line Streetcar","Ybor City and Downtown","https://www.tecolinestreetcar.org/","Official streetcar information."],
+["Centro Ybor Garage","1500 E 5th Avenue","https://www.tampa.gov/parking","Public parking information."],
+["Palm Avenue Garage","Ybor City","https://www.tampa.gov/parking","City parking resources."],
+["HART","Tampa area","https://www.gohart.org/","Public transportation."],
+["Tampa International Airport","4100 George J Bean Parkway","https://www.tampaairport.com/","Airport information."],
+["Port Tampa Bay","Tampa waterfront","https://www.porttb.com/","Cruise and port information."]
+]);
+
+const categories=["All",...new Set(venues.map(v=>v.category))];
+
+let favorites=load("favorites",[]);
+if(!Array.isArray(favorites))favorites=[];
+
+let directoryLimit=12;
+let currentResults=[];
+
+$("directoryCategory").innerHTML=categories.map(c=>`<option value="${esc(c)}">${esc(c==="All"?"All Categories":c)}</option>`).join("");
+
+function renderChips(){
+$("directoryChips").innerHTML=categories.map(c=>`<button class="chip ${$("directoryCategory").value===c?"active":""}" data-category="${esc(c)}">${esc(c)}</button>`).join("");
+}
+
+function isDiscovery(v){
+return !v.website&&(
+v.name.startsWith("Ybor City ")||
+v.name.includes("Shops of")||
+v.name.includes("Boutiques")||
+v.name.includes("Public Art")
+);
+}
+
+function venueCard(v){
+const saved=favorites.includes(v.id);
+const query=v.name+" "+v.address+" Tampa Florida";
+
+return `<article class="card venue-card">
+${imageTag(v.image,"Illustrative "+v.category+" photograph")}
+<div class="card-body">
+<div class="tag">${esc(v.category)}${isDiscovery(v)?" • Discovery":""}</div>
+<h3 class="venue-name">${esc(v.name)}</h3>
+<div class="venue-address">📍 ${esc(v.address)}</div>
+<p>${esc(v.description)}</p>
+<div class="actions">
+${v.website?external(v.website,"Website"):external(webURL(query),"Business Info")}
+${external(mapURL(query),"Map")}
+${external(directionsURL(query),"Directions")}
+<button class="favorite ${saved?"saved":""}" data-favorite="${v.id}" aria-label="${saved?"Remove":"Save"} ${esc(v.name)}">${saved?"♥":"♡"}</button>
+</div>
+</div>
+</article>`;
+}
+
+function renderDirectory(){
+const query=$("directorySearch").value.toLowerCase().trim();
+const category=$("directoryCategory").value;
+const words=query.split(/\s+/).filter(Boolean);
+
+currentResults=venues.filter(v=>{
+const text=(v.name+" "+v.address+" "+v.description+" "+v.category).toLowerCase();
+return (category==="All"||v.category===category)&&words.every(word=>text.includes(word));
+});
+
+$("directoryStatus").textContent=currentResults.length+" matching directory entries • "+venues.length+" total entries, including discovery categories and nearby Tampa destinations.";
+
+$("venueGrid").innerHTML=currentResults.length?
+currentResults.slice(0,directoryLimit).map(venueCard).join(""):
+'<div class="panel"><h3>No matching directory entries</h3><p>Try a broader search or select Search More on Maps.</p></div>';
+
+$("showMore").classList.toggle("hidden",currentResults.length<=directoryLimit);
+renderChips();
+}
+
+function selectCategory(category){
+$("directoryCategory").value=categories.includes(category)?category:"All";
+$("directorySearch").value="";
+directoryLimit=12;
+renderDirectory();
+$("directory").scrollIntoView();
+}
+
+function searchDirectory(query){
+$("directoryCategory").value="All";
+$("directorySearch").value=query;
+directoryLimit=12;
+renderDirectory();
+$("directory").scrollIntoView();
+}
+
+$("directoryForm").onsubmit=e=>{
+e.preventDefault();
+directoryLimit=12;
+renderDirectory();
+};
+
+$("directorySearch").oninput=()=>{
+directoryLimit=12;
+renderDirectory();
+};
+
+$("directoryCategory").onchange=()=>{
+directoryLimit=12;
+renderDirectory();
+};
+
+$("resetDirectory").onclick=()=>{
+$("directorySearch").value="";
+$("directoryCategory").value="All";
+directoryLimit=12;
+renderDirectory();
+};
+
+$("showMore").onclick=()=>{
+directoryLimit+=12;
+renderDirectory();
+};
+
+$("searchMore").onclick=()=>{
+const query=$("directorySearch").value.trim()||
+($("directoryCategory").value==="All"?"Businesses":$("directoryCategory").value);
+openSite(mapURL(query+" Ybor City Tampa Florida"));
+};
+
+$("heroSearch").onsubmit=e=>{
+e.preventDefault();
+searchDirectory($("heroQuery").value.trim());
+};
+
+$("surpriseButton").onclick=()=>{
+const list=currentResults.length?currentResults:venues;
+const v=list[Math.floor(Math.random()*list.length)];
+showDialog("Discover Something New",venueCard(v));
+};
+
+function toggleFavorite(id){
+if(favorites.includes(id)){
+favorites=favorites.filter(x=>x!==id);
+notify("Removed from My Ybor");
+}else{
+favorites.push(id);
+notify("Saved to My Ybor");
+}
+save("favorites",favorites);
+renderDirectory();
+renderFavorites();
+
+document.querySelectorAll("[data-favorite]").forEach(button=>{
+const selected=favorites.includes(Number(button.dataset.favorite));
+button.classList.toggle("saved",selected);
+button.textContent=selected?"♥":"♡";
+});
+}
+
+function renderFavorites(){
+const list=venues.filter(v=>favorites.includes(v.id));
+$("favoriteList").innerHTML=list.length?list.map(v=>`
+<div class="plan-row">
+<strong>${esc(v.name)}</strong>
+<div class="small muted">${esc(v.category)}</div>
+<div class="actions" style="margin-top:8px">
+${external(mapURL(v.name+" Tampa Florida"),"Map")}
+<button class="btn dark small-btn" data-favorite="${v.id}">Remove</button>
+</div>
+</div>`).join(""):'<p class="muted">Select the heart on any directory listing to save a favorite.</p>';
+}
+
+renderDirectory();
+renderFavorites();
+
+/* REUSABLE DISCOVERY CARDS */
+
+function discoveryCard(item){
+const [icon,title,description,url,label,image]=item;
+return `<article class="card">
+${image?imageTag(image,"Illustrative "+title+" photograph"):""}
+<div class="card-body">
+${icon?`<div class="icon">${icon}</div>`:""}
+<h3>${esc(title)}</h3>
+<p>${esc(description)}</p>
+${external(url,label||"Explore")}
+</div>
+</article>`;
+}
+
+function renderCards(id,items){
+$(id).innerHTML=items.map(discoveryCard).join("");
+}
+
+const nightOptions=[
+["🎵 Live Music","live music"],
+["💃 Dancing","nightclubs"],
+["🎤 Karaoke","karaoke"],
+["🎷 Jazz","jazz music"],
+["🎭 Comedy","comedy shows"],
+["🌈 LGBTQ+ Nightlife","LGBTQ nightlife"],
+["🌮 Late-Night Food","late night restaurants"],
+["🎟️ Tonight's Events","events tonight"]
+];
+
+$("nightSearch").innerHTML=nightOptions.map(n=>
+external(webURL(n[1]+" Ybor City Tampa tonight"),n[0],"btn dark")
+).join("");
+
+renderCards("foodGrid",[
+["☕","Cuban Coffee","Discover traditional Cuban coffee and cafés.",mapURL("Cuban coffee Ybor City Tampa"),"Find Coffee","coffee"],
+["🥪","Cuban Sandwiches","Explore Tampa's celebrated sandwich tradition.",mapURL("Cuban sandwiches Ybor City Tampa"),"Find Sandwiches","sandwich"],
+["🍕","Pizza & Italian","Discover Italian-inspired dining.",mapURL("Italian restaurants pizza Ybor City"),"Explore","pizza"],
+["🍽️","Spanish Cuisine","Discover Spanish and Latin-inspired food.",mapURL("Spanish restaurants Ybor City Tampa"),"Explore","food"],
+["🥐","Breakfast & Brunch","Start the day with local favorites.",mapURL("breakfast brunch Ybor City Tampa"),"Find Brunch","coffee"],
+["🌙","Late-Night Dining","Find food after an evening out.",mapURL("late night food Ybor City Tampa"),"Explore","food"],
+["🌿","Vegetarian & Vegan","Discover plant-based dining options.",mapURL("vegan vegetarian restaurants Ybor City Tampa"),"Explore","food"],
+["🍴","Outdoor Dining","Find patios and outdoor restaurants.",mapURL("outdoor dining Ybor City Tampa"),"Explore","food"]
+]);
+
+/* EVENTS */
+
+$("eventForm").onsubmit=e=>{
+e.preventDefault();
+openSite(webURL($("eventType").value+" Ybor City Tampa "+$("eventWhen").value));
+};
+
+renderCards("annualEvents",[
+["🎭","Sant'Yago Knight Parade","Discover the historic nighttime parade and confirm the next scheduled date.",webURL("Sant Yago Knight Parade official Tampa dates"),"Event Details","event"],
+["🥪","Cuban Sandwich Festival","Celebrate Tampa's Cuban sandwich tradition. Check organizer announcements.",webURL("Cuban Sandwich Festival Ybor City official dates"),"Festival Info","sandwich"],
+["🎉","Fiesta Day","Discover Ybor's cultural celebrations and heritage events.",webURL("Ybor City Fiesta Day upcoming official"),"Find Dates","event"],
+["🎄","Holiday Celebrations","Discover Christmas lights, holiday markets and seasonal events.",webURL("Ybor City Tampa Christmas holiday events"),"Holiday Events","event"],
+["🎃","Halloween in Ybor","Explore seasonal entertainment and costume events.",webURL("Ybor City Halloween events"),"Discover Events","night"],
+["🏴‍☠️","Gasparilla Season","Discover Tampa's famous pirate-themed celebrations.",webURL("Gasparilla Tampa official events"),"Event Information","event"],
+["🎨","Arts & Culture Events","Discover exhibitions and creative gatherings.",webURL("Ybor City Tampa art exhibitions events"),"Find Events","art"],
+["🌈","Pride Celebrations","Discover Tampa-area Pride events and organizer information.",webURL("Tampa Pride Ybor City official events"),"Find Events","event"],
+["🛍️","Saturday Market","Check local market schedules and vendor information.","https://ybormarket.com/","Market Information","shop"]
+]);
+
+renderCards("eventSources",[
+["📅","Ybor Chamber","Local business and community events.","https://ybor.org/","Official Site"],
+["🌴","Visit Tampa Bay","Tourism and regional event discovery.","https://www.visittampabay.com/","Explore"],
+["🎟️","Eventbrite","Search upcoming public events.","https://www.eventbrite.com/d/fl--tampa/events/","Browse Events"],
+["🎵","The Ritz Ybor","Check venue entertainment schedules.","https://theritzybor.com/","Venue Website"],
+["🎸","Crowbar","Discover concert information.","https://www.crowbarybor.com/","Venue Website"],
+["🎭","Straz Center","Performing arts and theater.","https://www.strazcenter.org/","Schedules"],
+["🎬","Tampa Theatre","Film screenings and special events.","https://tampatheatre.org/","Schedules"],
+["🏛️","City of Tampa","Official city events and announcements.","https://www.tampa.gov/","City Website"]
+]);
+
+/* HISTORY */
+
+const history=[
+["1885","Vicente Martínez Ybor established the foundations of a cigar manufacturing community near Tampa."],
+["1886","Cigar production began expanding, attracting workers and immigrant families."],
+["1890s","Cuban, Spanish, Italian and other immigrant communities helped shape the district."],
+["Early 1900s","Ybor developed into a major cigar manufacturing center with distinctive social clubs."],
+["Mid-1900s","Changes in cigar production and urban development transformed the neighborhood."],
+["1990","The Ybor City Historic District received National Historic Landmark designation."],
+["2002","Modern TECO Line Streetcar service began connecting Ybor with downtown Tampa."],
+["Today","Ybor combines historic preservation, dining, arts, tourism and entertainment."]
+];
+
+$("historyTimeline").innerHTML=history.map(h=>`
+<div class="timeline-item">
+<strong>${esc(h[0])}</strong>
+<p>${esc(h[1])}</p>
+</div>`).join("");
+
+const facts=[
+"Ybor City was named for cigar manufacturer Vicente Martínez Ybor.",
+"Ybor City became internationally known for its cigar manufacturing industry.",
+"Cuban, Spanish and Italian immigrants contributed significantly to Ybor's culture.",
+"Historic mutual aid societies helped immigrant communities access social and cultural services.",
+"José Martí visited Tampa while organizing support for Cuban independence.",
+"Ybor City is famous for its free-roaming chickens.",
+"The historic district is known for brick buildings, balconies and distinctive architecture.",
+"The Tampa Cuban sandwich tradition reflects the city's diverse immigrant heritage.",
+"Ybor City Museum State Park interprets the history of the district and its people.",
+"Streetcars once played an important role in connecting Tampa neighborhoods."
+];
+
+let factIndex=Math.floor(Date.now()/86400000)%facts.length;
+
+function renderFact(){
+$("historyFact").textContent=facts[factIndex];
+}
+
+$("nextFact").onclick=()=>{
+factIndex=(factIndex+1)%facts.length;
+renderFact();
+};
+
+renderFact();
+
+renderCards("historicPlaces",[
+["🏛️","Ybor City Museum State Park","Explore immigrant history and the cigar industry.","https://www.floridastateparks.org/parks-and-trails/ybor-city-museum-state-park","Official Website","history"],
+["🌳","José Martí Park","Discover a landmark honoring the Cuban independence leader.",mapURL("Jose Marti Park Tampa"),"Map","park"],
+["🏭","J.C. Newman Cigar Factory","Explore cigar manufacturing heritage and available tours.","https://www.jcnewman.com/","Visit Website","cigar"],
+["🇮🇹","Italian Club","Discover Ybor's Italian community heritage.","https://italian-club.org/","Learn More","history"],
+["🇪🇸","Centro Asturiano","Explore a historic Spanish social organization.","https://www.centroasturianotampa.org/","Learn More","history"],
+["🐓","Ybor's Famous Chickens","Observe the neighborhood's roaming chickens respectfully.",webURL("Ybor City chickens Tampa history"),"Learn More","travel"]
+]);
+
+/* FREE ACTIVITIES */
+
+renderCards("freeGrid",[
+["🚋","Streetcar Experience","Check current fare and service information.","https://www.tecolinestreetcar.org/","Streetcar Info"],
+["🚶","Historic Walking Tour","Explore the district's public streets and architecture.",mapURL("Historic Ybor City Seventh Avenue"),"Walking Map"],
+["🌳","Centennial Park","Enjoy public outdoor space.",mapURL("Centennial Park Ybor City"),"Find Park"],
+["🇨🇺","José Martí Park","Discover a historic landmark during public access hours.",mapURL("Jose Marti Park Tampa"),"Find Park"],
+["🎨","Public Art","Explore murals and outdoor artwork.",mapURL("Ybor City murals public art"),"Find Art"],
+["📷","Photography Walk","Discover architecture and streetscape photography.",mapURL("Ybor City historic district"),"Explore"],
+["🐓","Spot the Chickens","Observe Ybor's distinctive neighborhood wildlife.",webURL("Ybor City chickens"),"Learn More"],
+["🛍️","Window Shopping","Browse local stores and historic commercial streets.",mapURL("Centro Ybor Tampa"),"Explore"],
+["🌴","Tampa Riverwalk","Explore the nearby waterfront public walking route.","https://thetampariverwalk.com/","Riverwalk"],
+["🎉","Free Community Events","Search current no-admission-charge activities.",webURL("free events Ybor City Tampa this weekend"),"Find Events"],
+["🏛️","Architecture Trail","Explore historic buildings from public sidewalks.",mapURL("Ybor City historic buildings"),"Explore"],
+["🌅","Sunset Walk","Enjoy an evening walk in nearby public spaces.",mapURL("Tampa Riverwalk sunset"),"Find Locations"]
+]);
+
+/* MAP */
+
+let map=null;
+let mapLayer=null;
+let userMarker=null;
+let mapRequest=0;
+
+const landmarks=[
+["Historic Seventh Avenue",27.9601,-82.4400,"Historic district"],
+["Columbia Restaurant",27.9601,-82.4352,"Historic dining"],
+["Ybor City Museum State Park",27.9620,-82.4384,"Museum"],
+["Centennial Park",27.9611,-82.4385,"Public park"],
+["José Martí Park",27.9610,-82.4453,"Historic landmark"],
+["The Ritz Ybor",27.9600,-82.4431,"Entertainment"],
+["Centro Ybor",27.9609,-82.4416,"Shopping and entertainment"],
+["Hotel Haya",27.9600,-82.4442,"Hotel"]
+];
+
+function initMap(){
+if(typeof L==="undefined"){
+$("mapStatus").textContent="Interactive map unavailable. Use the Google Maps button below.";
+return;
+}
+
+map=L.map("map",{scrollWheelZoom:false}).setView(CENTER,15);
+
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+maxZoom:19,
+attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+}).addTo(map);
+
+mapLayer=L.layerGroup().addTo(map);
+
+renderLandmarks();
+}
+
+function mapPopup(name,description,website=""){
+const query=name+" Ybor City Tampa";
+return `<strong>${esc(name)}</strong><p>${esc(description)}</p>
+<a href="${esc(directionsURL(query))}" target="_blank" rel="noopener">Directions</a>
+${website?` | <a href="${esc(safeURL(website))}" target="_blank" rel="noopener">Website</a>`:""}`;
+}
+
+function renderLandmarks(){
+if(!map)return;
+mapLayer.clearLayers();
+
+landmarks.forEach(v=>{
+L.marker([v[1],v[2]],{title:v[0]})
+.addTo(mapLayer)
+.bindPopup(mapPopup(v[0],v[3]));
+});
+
+map.setView(CENTER,15);
+$("mapStatus").textContent="Featured landmarks • Approximate locations. Confirm exact destinations before traveling.";
+}
+
+async function loadMapPlaces(){
+if(!map)return;
+
+const request=++mapRequest;
+const type=$("mapCategory").value;
+
+if(type==="featured"){
+renderLandmarks();
+return;
+}
+
+const selectors={
+restaurant:'["amenity"="restaurant"]',
+cafe:'["amenity"="cafe"]',
+bar:'["amenity"~"^(bar|pub)$"]',
+nightclub:'["amenity"="nightclub"]',
+hotel:'["tourism"~"^(hotel|guest_house|hostel)$"]',
+shop:'["shop"]',
+parking:'["amenity"="parking"]',
+attraction:'["tourism"~"^(attraction|museum|gallery)$"]'
+};
+
+$("mapStatus").textContent="Searching public map data...";
+
+const query="[out:json][timeout:20];nwr"+selectors[type]+"(around:2200,"+CENTER[0]+","+CENTER[1]+");out center tags 150;";
+
+const endpoints=[
+"https://overpass-api.de/api/interpreter",
+"https://overpass.kumi.systems/api/interpreter"
+];
+
+let data=null;
+
+for(const endpoint of endpoints){
+try{
+data=await fetchJSON(endpoint,{
+method:"POST",
+headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},
+body:"data="+encodeURIComponent(query)
+},22000);
+break;
+}catch{}
+}
+
+if(request!==mapRequest)return;
+
+if(!data){
+$("mapStatus").textContent="Public map search is temporarily unavailable. Featured landmarks remain available.";
+return;
+}
+
+mapLayer.clearLayers();
+
+let count=0;
+const bounds=[];
+const seen=new Set();
+
+(data.elements||[]).forEach(item=>{
+const lat=item.lat??item.center?.lat;
+const lon=item.lon??item.center?.lon;
+
+if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
+
+const tags=item.tags||{};
+const name=tags.name||tags.brand||type;
+
+const key=name+"|"+lat.toFixed(4)+"|"+lon.toFixed(4);
+
+if(seen.has(key))return;
+seen.add(key);
+
+const address=[tags["addr:housenumber"],tags["addr:street"]].filter(Boolean).join(" ");
+
+const website=safeURL(tags.website||tags["contact:website"]||"");
+
+const popup=`<strong>${esc(name)}</strong>
+<p>${esc(address||"Address not listed")}</p>
+${tags.phone?`<p>${esc(tags.phone)}</p>`:""}
+<a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}" target="_blank" rel="noopener">Directions</a>
+${website?` | <a href="${esc(website)}" target="_blank" rel="noopener">Website</a>`:""}`;
+
+L.marker([lat,lon],{title:name}).addTo(mapLayer).bindPopup(popup);
+bounds.push([lat,lon]);
+count++;
+});
+
+if(bounds.length)map.fitBounds(bounds,{padding:[25,25],maxZoom:16});
+
+$("mapStatus").textContent=count+" places found in public map data. Results may be incomplete or outdated.";
 
 }
+
+$("loadMap").onclick=loadMapPlaces;
+
+$("resetMap").onclick=()=>{
+mapRequest++;
+$("mapCategory").value="featured";
+renderLandmarks();
+};
+
+$("locateMe").onclick=()=>{
+if(!map||!navigator.geolocation){
+notify("Location service is unavailable.");
+return;
+}
+
+$("mapStatus").textContent="Requesting your location...";
+
+navigator.geolocation.getCurrentPosition(position=>{
+const lat=position.coords.latitude;
+const lon=position.coords.longitude;
+
+if(userMarker)map.removeLayer(userMarker);
+
+userMarker=L.circleMarker([lat,lon],{
+radius:10,color:"#fff",fillColor:"#176bff",fillOpacity:1
+}).addTo(map).bindPopup("Your approximate location");
+
+map.fitBounds([CENTER,[lat,lon]],{padding:[25,25],maxZoom:15});
+
+$("mapStatus").textContent="Your location is displayed for this session only.";
+
+},()=>{
+$("mapStatus").textContent="Location permission unavailable. You can still explore the Ybor map.";
+},{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
+};
+
+initMap();
+
+/* TRANSPORT */
+
+renderCards("transportGrid",[
+["🚋","TECO Streetcar","Check routes, fares, schedules and service updates.","https://www.tecolinestreetcar.org/","Official Website"],
+["🅿️","City Parking","Official garage, street parking and payment information.","https://www.tampa.gov/parking","Parking Information"],
+["🚦","Live Traffic","Florida traffic maps and road conditions.","https://fl511.com/","Traffic Map"],
+["🚌","HART Transit","Local public transportation routes and schedules.","https://www.gohart.org/","Transit Website"],
+["✈️","Tampa Airport","Flight information and airport transportation.","https://www.tampaairport.com/","Airport Website"],
+["🚢","Port Tampa Bay","Cruise and port information.","https://www.porttb.com/","Port Website"],
+["🚕","Taxi & Rides","Discover available local transportation.",mapURL("taxi transportation Ybor City Tampa"),"Find Rides"],
+["🚶","Walking Directions","Navigate to historic Ybor City.",directionsURL("Historic Ybor City Tampa"),"Directions"]
+]);
+
+/* NEWS */
+
+const newsTopics=[
+["Ybor City","Ybor City Tampa"],
+["Tampa News","Tampa Florida local news"],
+["Nightlife","Ybor City nightlife"],
+["Restaurants","Ybor City restaurants openings"],
+["Entertainment","Tampa Ybor entertainment"],
+["Development","Ybor City development"],
+["Real Estate","Ybor City real estate"],
+["Government","Tampa city government"],
+["Transportation","Tampa Ybor transportation"],
+["Arts & Culture","Ybor City arts culture"],
+["Sports","Tampa Bay sports"],
+["Weather","Tampa weather alerts"]
+];
+
+let selectedNews=0;
+let newsRequest=0;
+
+function renderNewsCategories(){
+$("newsCategories").innerHTML=newsTopics.map((topic,i)=>
+`<button class="chip ${i===selectedNews?"active":""}" data-news="${i}">${esc(topic[0])}</button>`
+).join("");
+}
+
+async function loadNews(){
+const request=++newsRequest;
+const query=newsTopics[selectedNews][1];
+
+$("externalNews").href="https://news.google.com/search?q="+encodeURIComponent(query);
+
+$("newsStatus").textContent="Retrieving "+newsTopics[selectedNews][0]+" headlines...";
+
+const rss="https://news.google.com/rss/search?q="+encodeURIComponent(query)+"&hl=en-US&gl=US&ceid=US:en";
+
+try{
+const data=await fetchJSON("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss),{},12000);
+
+if(request!==newsRequest)return;
+
+if(data.status!=="ok"||!Array.isArray(data.items))throw new Error("Feed unavailable");
+
+const items=data.items.filter(item=>safeURL(item.link)).slice(0,12);
+
+if(!items.length)throw new Error("No headlines");
+
+$("newsList").innerHTML=items.map(item=>`
+<div class="news-item">
+<a href="${esc(safeURL(item.link))}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>
+<div class="small muted">${esc(item.pubDate||"Date unavailable")}</div>
+</div>`).join("");
+
+$("newsStatus").textContent="Headlines retrieved "+new Date().toLocaleTimeString()+". External publishers provide the reporting.";
+
+}catch{
+if(request!==newsRequest)return;
+
+$("newsList").innerHTML="";
+$("newsStatus").textContent="The automatic news feed is temporarily unavailable. Select More Headlines or a local publisher below.";
+}
+}
+
+$("refreshNews").onclick=loadNews;
+
+renderNewsCategories();
+loadNews();
+setInterval(loadNews,600000);
+
+renderCards("newsSources",[
+["📰","Tampa Bay Times","Regional news and reporting.","https://www.tampabay.com/","Read News"],
+["🎵","Creative Loafing","Arts, entertainment and local culture.","https://www.cltampa.com/","Read News"],
+["📺","FOX 13 Tampa Bay","Local television news.","https://www.fox13news.com/","Read News"],
+["📺","WFLA","Tampa Bay news and weather.","https://www.wfla.com/","Read News"],
+["📺","ABC Action News","Regional news and community stories.","https://www.abcactionnews.com/","Read News"],
+["🏛️","City of Tampa","Official city announcements.","https://www.tampa.gov/","City Updates"],
+["📺","WTSP 10 Tampa Bay","Local news and weather.","https://www.wtsp.com/","Read News"],
+["📻","WUSF","Public media and regional reporting.","https://www.wusf.org/","Read News"]
+]);
+
+/* VISIT PLANNER */
+
+const planIdeas={
+everything:[
+["Explore historic Seventh Avenue","Historic Seventh Avenue Ybor City"],
+["Enjoy a local Cuban or Spanish meal","Cuban restaurants Ybor City"],
+["Discover the museum district and local shops","Ybor City Museum State Park"],
+["Finish with coffee or entertainment","Entertainment Ybor City"]
+],
+food:[
+["Start with Cuban coffee and pastries","Cuban coffee Ybor City"],
+["Discover the Cuban sandwich tradition","Cuban sandwich Ybor City"],
+["Explore local bakeries and specialty shops","Bakeries Ybor City"],
+["Enjoy a Spanish or Latin-inspired meal","Spanish restaurants Ybor City"]
+],
+history:[
+["Visit José Martí Park","Jose Marti Park Tampa"],
+["Explore historic Seventh Avenue","Historic Seventh Avenue Tampa"],
+["Discover Ybor City Museum State Park","Ybor City Museum State Park"],
+["Explore historic social clubs and architecture","Italian Club Tampa Ybor"]
+],
+music:[
+["Check current concert listings","Live music Ybor City"],
+["Enjoy a meal before the performance","Restaurants Ybor City"],
+["Attend a scheduled show if available","Concerts Ybor City"],
+["Arrange your return transportation","Transportation Ybor City"]
+],
+nightlife:[
+["Arrange parking or return transportation","Parking Ybor City"],
+["Enjoy dinner in the historic district","Restaurants Ybor City"],
+["Explore available nightlife venues","Nightclubs Ybor City"],
+["Finish with late-night food and a safe ride","Late night food Ybor City"]
+],
+free:[
+["Explore historic public streets","Historic Seventh Avenue Ybor City"],
+["Visit Centennial Park","Centennial Park Ybor City"],
+["Discover public art and architecture","Ybor City murals"],
+["Check current streetcar service","TECO Line Streetcar Ybor"]
+],
+family:[
+["Explore Centennial Park","Centennial Park Ybor City"],
+["Enjoy a family meal","Family restaurants Ybor City"],
+["Visit a museum or cultural attraction","Ybor City Museum State Park"],
+["Explore nearby waterfront attractions","Tampa Riverwalk"]
+]
+};
+
+const planTimes={
+day:["10:00 AM","12:00 PM","2:00 PM","4:00 PM"],
+evening:["4:00 PM","5:30 PM","7:00 PM","9:00 PM"],
+night:["6:00 PM","7:30 PM","9:00 PM","11:00 PM"],
+weekend:["Saturday morning","Saturday afternoon","Saturday evening","Sunday"]
+};
+
+let currentPlan=null;
+let savedPlans=load("plans",[]);
+if(!Array.isArray(savedPlans))savedPlans=[];
+
+function tampaDate(){
+const parts=new Intl.DateTimeFormat("en-CA",{
+timeZone:"America/New_York",
+year:"numeric",month:"2-digit",day:"2-digit"
+}).formatToParts(new Date());
+
+const get=type=>parts.find(p=>p.type===type).value;
+return get("year")+"-"+get("month")+"-"+get("day");
+}
+
+$("planDate").value=tampaDate();
+
+function generatePlan(){
+const date=$("planDate").value;
+const time=$("planTime").value;
+const mood=$("planMood").value;
+const people=Math.min(50,Math.max(1,Number($("planPeople").value)||1));
+
+if(!date){
+notify("Please choose a visit date.");
+return;
+}
+
+currentPlan={
+id:Date.now(),
+date,
+time,
+mood,
+people,
+title:"My Ybor "+(time==="weekend"?"Weekend":"Adventure"),
+items:planIdeas[mood].map((item,i)=>({
+time:planTimes[time][i],
+text:item[0],
+query:item[1]
+}))
+};
+
+renderPlan(currentPlan);
+}
+
+function renderPlan(plan){
+$("planTitle").textContent=plan.title;
+
+$("planResult").innerHTML=`
+<p class="muted">${esc(plan.date)} • ${plan.people} visitor(s)</p>
+${plan.items.map(item=>`
+<div class="plan-row">
+<strong>${esc(item.time)}</strong>
+<p style="margin:5px 0">${esc(item.text)}</p>
+${external(mapURL(item.query),"Explore Location")}
+</div>`).join("")}
+<p class="small muted">Suggested itinerary only. Check opening hours, event dates and transportation before visiting.</p>`;
+}
+
+function planText(plan){
+return plan.title+"\n"+plan.date+" • "+plan.people+" visitors\n\n"+
+plan.items.map(item=>item.time+" — "+item.text).join("\n")+
+"\n\nCreated with https://ybore.com/";
+}
+
+$("generatePlan").onclick=generatePlan;
+
+$("savePlan").onclick=()=>{
+if(!currentPlan){
+notify("Create a plan first.");
+return;
+}
+if(!savedPlans.some(p=>p.id===currentPlan.id)){
+savedPlans.push(currentPlan);
+save("plans",savedPlans);
+}
+renderSavedPlans();
+notify("Plan saved to My Ybor.");
+};
+
+$("sharePlan").onclick=async()=>{
+if(!currentPlan){
+notify("Create a plan first.");
+return;
+}
+const text=planText(currentPlan);
+try{
+if(navigator.share){
+await navigator.share({title:currentPlan.title,text});
+}else if(navigator.clipboard){
+await navigator.clipboard.writeText(text);
+notify("Plan copied.");
+}else{
+showDialog("Share Your Plan","<textarea rows='12' readonly>"+esc(text)+"</textarea>");
+}
+}catch(error){
+if(error.name!=="AbortError"){
+showDialog("Share Your Plan","<textarea rows='12' readonly>"+esc(text)+"</textarea>");
+}
+}
+};
+
+function downloadFile(name,content,type){
+const blob=new Blob([content],{type});
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+link.href=url;
+link.download=name;
+document.body.appendChild(link);
+link.click();
+link.remove();
+setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+function icsEscape(text){
+return String(text)
+.replace(/\\/g,"\\\\")
+.replace(/\r?\n/g,"\\n")
+.replace(/;/g,"\\;")
+.replace(/,/g,"\\,");
+}
+
+$("calendarPlan").onclick=()=>{
+if(!currentPlan){
+notify("Create a plan first.");
+return;
+}
+
+const start=currentPlan.date.replace(/-/g,"");
+
+const next=new Date(currentPlan.date+"T12:00:00Z");
+next.setUTCDate(next.getUTCDate()+(currentPlan.time==="weekend"?2:1));
+const end=next.toISOString().slice(0,10).replace(/-/g,"");
+
+const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+
+const ics=[
+"BEGIN:VCALENDAR",
+"VERSION:2.0",
+"PRODID:-//Ybore.com//Visit Planner//EN",
+"BEGIN:VEVENT",
+"UID:"+currentPlan.id+"@ybore.com",
+"DTSTAMP:"+stamp,
+"DTSTART;VALUE=DATE:"+start,
+"DTEND;VALUE=DATE:"+end,
+"SUMMARY:"+icsEscape(currentPlan.title),
+"DESCRIPTION:"+icsEscape(planText(currentPlan)),
+"LOCATION:Ybor City Tampa Florida",
+"END:VEVENT",
+"END:VCALENDAR"
+].join("\r\n");
+
+downloadFile("my-ybor-visit.ics",ics,"text/calendar;charset=utf-8");
+};
+
+function renderSavedPlans(){
+$("savedPlans").innerHTML=savedPlans.length?savedPlans.map(p=>`
+<div class="plan-row">
+<strong>${esc(p.title)}</strong>
+<div class="small muted">${esc(p.date)}</div>
+<div class="actions" style="margin-top:8px">
+<button class="btn dark small-btn" data-load-plan="${p.id}">View</button>
+<button class="btn outline small-btn" data-delete-plan="${p.id}">Remove</button>
+</div>
+</div>`).join(""):'<p class="muted">Your saved itineraries will appear here.</p>';
+}
+
+renderSavedPlans();
+generatePlan();
+
+/* WALKING TOUR */
+
+renderCards("walkingGrid",[
+["1️⃣","José Martí Park","Begin with a historic landmark honoring José Martí.",mapURL("Jose Marti Park Tampa"),"Find Stop"],
+["2️⃣","Historic Seventh Avenue","Explore historic storefronts and architecture.",mapURL("Historic Seventh Avenue Ybor City"),"Find Stop"],
+["3️⃣","Centro Ybor","Discover the commercial and entertainment district.",mapURL("Centro Ybor Tampa"),"Find Stop"],
+["4️⃣","Centennial Park","Take a break in a historic public space.",mapURL("Centennial Park Ybor City"),"Find Stop"],
+["5️⃣","Ybor City Museum","Discover the neighborhood's cultural heritage.",mapURL("Ybor City Museum State Park"),"Find Stop"],
+["6️⃣","Columbia Restaurant","Finish near one of Ybor's historic dining destinations.",mapURL("Columbia Restaurant Ybor City"),"Find Stop"]
+]);
+
+/* BUDGET */
+
+function budgetValue(id){
+return Math.max(0,Number($(id).value)||0);
+}
+
+function updateBudget(){
+const people=Math.max(1,budgetValue("budgetPeople"));
+const total=people*(budgetValue("budgetFood")+budgetValue("budgetFun"))+
+budgetValue("budgetTravel")+budgetValue("budgetHotel");
+
+$("budgetTotal").textContent=total.toLocaleString("en-US",{style:"currency",currency:"USD"});
+$("budgetPerPerson").textContent=(total/people).toLocaleString("en-US",{style:"currency",currency:"USD"})+" per person";
+}
+
+["budgetPeople","budgetFood","budgetFun","budgetTravel","budgetHotel"].forEach(id=>{
+$(id).addEventListener("input",updateBudget);
+});
+
+updateBudget();
+
+/* TRIVIA */
+
+const questions=[
+{
+q:"Who was Ybor City named after?",
+a:["Henry Flagler","Vicente Martínez Ybor","José Martí","Thomas Edison"],
+correct:1,
+info:"Vicente Martínez Ybor helped establish the cigar manufacturing community."
+},
+{
+q:"Which industry was central to Ybor City's early development?",
+a:["Automobiles","Cigar manufacturing","Shipbuilding","Film production"],
+correct:1,
+info:"Cigar manufacturing attracted workers and immigrant communities."
+},
+{
+q:"Which city contains Ybor City?",
+a:["Miami","Orlando","Tampa","Jacksonville"],
+correct:2,
+info:"Ybor City is a historic district of Tampa."
+},
+{
+q:"What animals are famous for roaming Ybor's streets?",
+a:["Peacocks","Chickens","Flamingos","Goats"],
+correct:1,
+info:"Free-roaming chickens are a distinctive feature of Ybor."
+},
+{
+q:"What is Ybor's famous commercial corridor?",
+a:["Ocean Drive","Fifth Avenue","Seventh Avenue","Sunset Boulevard"],
+correct:2,
+info:"East Seventh Avenue is the historic district's famous commercial corridor."
+},
+{
+q:"Which transportation system connects Ybor and downtown Tampa?",
+a:["TECO Line Streetcar","New York Subway","Miami Metrorail","Amtrak Acela"],
+correct:0,
+info:"The TECO Line Streetcar serves Ybor and nearby Tampa destinations."
+},
+{
+q:"Which Cuban independence leader is honored by a park in Ybor?",
+a:["José Martí","Simón Bolívar","Pablo Picasso","Miguel de Cervantes"],
+correct:0,
+info:"José Martí visited Tampa while organizing support for Cuban independence."
+},
+{
+q:"Which food is closely associated with Tampa's immigrant culinary heritage?",
+a:["Chicago deep-dish pizza","Cuban sandwich","New England clam chowder","Philadelphia cheesesteak"],
+correct:1,
+info:"The Tampa Cuban sandwich reflects the city's diverse culinary traditions."
+},
+{
+q:"What is the name of the state park interpreting Ybor's heritage?",
+a:["Everglades State Park","Ybor City Museum State Park","Central Park","Biscayne Park"],
+correct:1,
+info:"Ybor City Museum State Park interprets the district's history."
+},
+{
+q:"In which state is Ybor City?",
+a:["California","Georgia","Texas","Florida"],
+correct:3,
+info:"Ybor City is located in Tampa, Florida."
+}
+];
+
+let quizIndex=0;
+let quizScore=0;
+let answered=false;
+
+function renderQuiz(){
+answered=false;
+$("quizProgress").textContent="Question "+(quizIndex+1)+" of "+questions.length;
+$("quizQuestion").textContent=questions[quizIndex].q;
+$("quizFeedback").textContent="";
+$("quizAnswers").innerHTML=questions[quizIndex].a.map((answer,i)=>
+`<button class="quiz-answer" data-answer="${i}">${esc(answer)}</button>`
+).join("");
+$("quizScore").textContent=quizScore;
+$("nextQuestion").disabled=true;
+}
+
+function answerQuiz(index){
+if(answered)return;
+answered=true;
+
+const q=questions[quizIndex];
+
+if(index===q.correct)quizScore++;
+
+document.querySelectorAll("[data-answer]").forEach(button=>{
+button.disabled=true;
+const n=Number(button.dataset.answer);
+if(n===q.correct)button.classList.add("correct");
+else if(n===index)button.classList.add("wrong");
+});
+
+$("quizFeedback").textContent=(index===q.correct?"Correct! ":"Not quite. ")+q.info;
+$("quizScore").textContent=quizScore;
+$("nextQuestion").disabled=false;
+}
+
+$("nextQuestion").onclick=()=>{
+if(!answered)return;
+
+if(quizIndex===questions.length-1){
+const best=Math.max(quizScore,Number(load("quizBest",0))||0);
+save("quizBest",best);
+
+$("quizQuestion").textContent="Quiz Complete!";
+$("quizProgress").textContent="Your results";
+$("quizAnswers").innerHTML="";
+$("quizFeedback").textContent="You scored "+quizScore+" out of "+questions.length+". Personal best: "+best+".";
+$("nextQuestion").disabled=true;
+return;
+}
+
+quizIndex++;
+renderQuiz();
+};
+
+$("restartQuiz").onclick=()=>{
+quizIndex=0;
+quizScore=0;
+renderQuiz();
+};
+
+renderQuiz();
+
+/* BUCKET LIST */
+
+const bucketItems=[
+"Walk historic Seventh Avenue",
+"Try a Tampa Cuban sandwich",
+"Enjoy Cuban coffee",
+"Visit Ybor City Museum State Park",
+"Explore Centennial Park",
+"Visit José Martí Park",
+"Ride the streetcar",
+"Discover historic cigar heritage",
+"Attend a live music event",
+"Explore a local market",
+"Photograph historic architecture",
+"Spot Ybor's famous chickens",
+"Visit a local art exhibition",
+"Explore Tampa Riverwalk",
+"Support an independent Ybor business"
+];
+
+let bucket=load("bucket",[]);
+if(!Array.isArray(bucket))bucket=[];
+
+function renderBucket(){
+$("bucketList").innerHTML=bucketItems.map((item,i)=>`
+<label class="check-row">
+<input type="checkbox" data-bucket="${i}" ${bucket.includes(i)?"checked":""}>
+<span>${esc(item)}</span>
+</label>`).join("");
+
+$("bucketProgress").textContent=bucket.length+" of "+bucketItems.length+" experiences completed.";
+}
+
+$("bucketList").addEventListener("change",e=>{
+if(!e.target.matches("[data-bucket]"))return;
+
+const i=Number(e.target.dataset.bucket);
+
+if(e.target.checked&&!bucket.includes(i))bucket.push(i);
+if(!e.target.checked)bucket=bucket.filter(x=>x!==i);
+
+save("bucket",bucket);
+renderBucket();
+});
+
+renderBucket();
+
+$("exportData").onclick=()=>{
+const data={
+favorites:venues.filter(v=>favorites.includes(v.id)),
+plans:savedPlans,
+bucketList:bucket.map(i=>bucketItems[i]),
+triviaBest:load("quizBest",0)
+};
+
+downloadFile("my-ybor-data.json",JSON.stringify(data,null,2),"application/json");
+};
+
+$("clearData").onclick=()=>{
+if(!confirm("Remove all Ybore.com saved favorites, plans and preferences from this browser?"))return;
+
+try{
+Object.keys(localStorage).filter(key=>key.startsWith(PREFIX)).forEach(key=>localStorage.removeItem(key));
+}catch{}
+
+favorites=[];
+savedPlans=[];
+bucket=[];
+largeText=false;
+contrast=false;
+
+applyAccessibility();
+renderFavorites();
+renderSavedPlans();
+renderBucket();
+renderDirectory();
+notify("Saved Ybor data cleared.");
+};
+
+/* PHOTO GALLERY */
+
+const gallery=[
+["night","Electric nightlife"],
+["food","Dining experiences"],
+["history","Historic architecture inspiration"],
+["music","Live entertainment"],
+["coffee","Coffee culture"],
+["art","Creative experiences"],
+["shop","Independent shopping"],
+["travel","Discover and explore"]
+];
+
+$("photoGallery").innerHTML=gallery.map(item=>`
+<figure>
+${imageTag(item[0],item[1])}
+<figcaption>${esc(item[1])} • Illustrative image</figcaption>
+</figure>`).join("");
+
+/* BUSINESS CONTACT */
+
+const contacts=[
+["🏪","Add Your Business Free","Request a free directory listing.","Free Ybor Business Listing"],
+["🎟️","Submit an Event","Tell us about your upcoming event.","Ybor Event Submission"],
+["📣","Advertising","Explore advertising opportunities.","Ybore Advertising Inquiry"],
+["🤝","Strategic Partnerships","Connect with Ybore.com.","Ybore Strategic Partnership"],
+["📷","Photography & Media","Submit photography or media inquiries.","Ybore Photography and Media"],
+["✉️","General Contact","Questions, corrections and suggestions.","Ybore General Inquiry"]
+];
+
+$("contactGrid").innerHTML=contacts.map(item=>`
+<a class="contact-card" href="mailto:${EMAIL}?subject=${encodeURIComponent(item[3])}">
+<div class="icon">${item[0]}</div>
+<h3>${esc(item[1])}</h3>
+<p class="muted">${esc(item[2])}</p>
+<span class="gold">Contact Us</span>
+</a>`).join("");
+
+/* LEGAL INFORMATION */
+
+const legalContent={
+privacy:[
+"Privacy Policy",
+`<p>Ybore.com does not require an account or registration.</p>
+<p>Favorites, itineraries, accessibility preferences, bucket lists and trivia records may be stored locally in your browser.</p>
+<p>Location permission is requested only when you select the location feature. Your location is used to display your position on the map and is not intentionally stored by Ybore.com.</p>
+<p>External map, weather, image, news and hosting services may receive your IP address and other technical information as part of providing their services. Their own privacy policies apply.</p>
+<p>External links may transfer you to independently operated websites.</p>
+<p>Use My Ybor to export or clear locally stored personal information.</p>
+<p>Contact: <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`
+],
+terms:[
+"Terms of Use",
+`<p>Ybore.com is an independent informational and discovery website.</p>
+<p>Information is provided for general convenience without guarantees of accuracy, completeness, availability or fitness for a particular purpose.</p>
+<p>Verify business details, hours, age restrictions, event dates, pricing, transportation and reservations directly with providers.</p>
+<p>Ybore.com does not process reservations, ticket purchases or payments.</p>
+<p>Third-party names and trademarks remain the property of their respective owners. Listings do not imply affiliation or endorsement.</p>
+<p>Illustrative category photographs do not necessarily depict the named locations.</p>
+<p>Visitors are responsible for their own travel decisions and personal safety.</p>`
+],
+accessibility:[
+"Accessibility",
+`<p>Ybore.com aims to provide an accessible browsing experience through responsive layouts, keyboard navigation, descriptive image text and readable controls.</p>
+<p>Use A+ in the navigation bar to increase text size, or the contrast control to switch to a high-contrast theme.</p>
+<p>Some external websites and interactive maps may have accessibility limitations outside our control.</p>
+<p>We welcome suggestions and accessibility feedback at <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>`
+]
+};
+
+/* GLOBAL BUTTON HANDLERS */
+
+document.addEventListener("click",event=>{
+const button=event.target.closest("button,a");
+if(!button)return;
+
+if(button.hasAttribute("data-category")){
+event.preventDefault();
+selectCategory(button.dataset.category);
+}
+
+if(button.hasAttribute("data-search")){
+event.preventDefault();
+searchDirectory(button.dataset.search);
+}
+
+if(button.hasAttribute("data-map")){
+event.preventDefault();
+openSite(mapURL(button.dataset.map));
+}
+
+if(button.hasAttribute("data-web")){
+event.preventDefault();
+openSite(webURL(button.dataset.web));
+}
+
+if(button.hasAttribute("data-favorite")){
+toggleFavorite(Number(button.dataset.favorite));
+}
+
+if(button.hasAttribute("data-news")){
+selectedNews=Number(button.dataset.news);
+renderNewsCategories();
+loadNews();
+}
+
+if(button.hasAttribute("data-answer")){
+answerQuiz(Number(button.dataset.answer));
+}
+
+if(button.hasAttribute("data-load-plan")){
+const plan=savedPlans.find(p=>p.id===Number(button.dataset.loadPlan));
+if(plan){
+currentPlan=plan;
+renderPlan(plan);
+$("planner").scrollIntoView();
+}
+}
+
+if(button.hasAttribute("data-delete-plan")){
+savedPlans=savedPlans.filter(p=>p.id!==Number(button.dataset.deletePlan));
+save("plans",savedPlans);
+renderSavedPlans();
+notify("Saved plan removed.");
+}
+
+if(button.hasAttribute("data-legal")){
+event.preventDefault();
+const content=legalContent[button.dataset.legal];
+if(content)showDialog(content[0],content[1]);
+}
+
+});
+
+/* MAP RESIZE */
+
+window.addEventListener("resize",()=>{
+if(map)map.invalidateSize();
+});
 
 </script>
 
